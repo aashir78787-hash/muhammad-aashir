@@ -274,7 +274,7 @@ const SEO_PROJECTS = [
     domain: "ninja-vapes.co.uk",
     name: "Ninja Vapes UK",
     desc: "UK online vape store design — e-liquids, pod kits, fast browsing layout, and user experience.",
-    img: "https://www.ninja-vapes.co.uk/assets/img/ninja-vapes-logo.webp?v=2",
+    img: "C:\Users\AASHIR\Downloads\muhammad-aashir\muhammad-aashir-main\public\images\Ninja Vapes card image.png",
     imgFit: "contain",
     icon: Store,
     tags: ["E-commerce", "UI Design"],
