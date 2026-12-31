@@ -2,9 +2,9 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 
 /* ============================================================
-   INLINE SVG ICONS
+   100% BULLETPROOF INLINE SVG ICONS
    ============================================================ */
-interface SVGIconProps extends React.SVGProps<SVGSVGElement> {}
+interface SVGIconProps extends React.SVGProps<SVGSVGElement> { }
 
 const ArrowRight: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
@@ -36,11 +36,20 @@ const Code2: React.FC<SVGIconProps> = (props) => (
 const FileSearch: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3" /><path d="m9 18-1.5-1.5" /><circle cx="5" cy="14" r="3" /></svg>
 );
+const Link2: React.FC<SVGIconProps> = (props) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 1 1 0 10h-2" /><line x1="8" x2="16" y1="12" y2="12" /></svg>
+);
 const Settings: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></svg>
 );
 const Palette: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></svg>
+);
+const Megaphone: React.FC<SVGIconProps> = (props) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="m3 11 18-5v12L3 14v-3z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg>
+);
+const Share2: React.FC<SVGIconProps> = (props) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg>
 );
 const ShoppingBag: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
@@ -53,6 +62,9 @@ const Mountain: React.FC<SVGIconProps> = (props) => (
 );
 const Store: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" /><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" /><path d="M2 7h20" /><path d="M22 7v3a2 2 0 0 1-2 2v0a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 10V7" /></svg>
+);
+const Plus: React.FC<SVGIconProps> = (props) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M5 12h14" /><path d="M12 5v14" /></svg>
 );
 const Home: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg>
@@ -73,28 +85,80 @@ const LinkedIn: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg>
 );
 const QrCode: React.FC<SVGIconProps> = (props) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <rect width="5" height="5" x="3" y="3" rx="1" /><rect width="5" height="5" x="16" y="3" rx="1" /><rect width="5" height="5" x="3" y="16" rx="1" />
-    <path d="M21 16h-3a2 2 0 0 0-2 2v3" /><path d="M21 21v.01" /><path d="M12 7v3a2 2 0 0 1-2 2H7" />
-    <path d="M3 12h.01" /><path d="M12 3h.01" /><path d="M12 16v.01" /><path d="M16 12h1" /><path d="M21 12v.01" /><path d="M12 21v-1" />
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    <rect width="5" height="5" x="3" y="3" rx="1" />
+    <rect width="5" height="5" x="16" y="3" rx="1" />
+    <rect width="5" height="5" x="3" y="16" rx="1" />
+    <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+    <path d="M21 21v.01" />
+    <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+    <path d="M3 12h.01" />
+    <path d="M12 3h.01" />
+    <path d="M12 16v.01" />
+    <path d="M16 12h1" />
+    <path d="M21 12v.01" />
+    <path d="M12 21v-1" />
   </svg>
 );
 const Coffee: React.FC<SVGIconProps> = (props) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M10 2v2" /><path d="M14 2v2" /><path d="M6 2v2" />
-    <path d="M16 8a1 1 0 0 1 1 1v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h12z" /><path d="M17 11h1a3 3 0 0 1 0 6h-1" />
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    <path d="M10 2v2" />
+    <path d="M14 2v2" />
+    <path d="M6 2v2" />
+    <path d="M16 8a1 1 0 0 1 1 1v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h12z" />
+    <path d="M17 11h1a3 3 0 0 1 0 6h-1" />
   </svg>
 );
+/* Gamepad icon for the Web Games category */
 const Gamepad2: React.FC<SVGIconProps> = (props) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <line x1="6" x2="10" y1="11" y2="11" /><line x1="8" x2="8" y1="9" y2="13" />
-    <line x1="15" x2="15.01" y1="12" y2="12" /><line x1="18" x2="18.01" y1="10" y2="10" />
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    <line x1="6" x2="10" y1="11" y2="11" />
+    <line x1="8" x2="8" y1="9" y2="13" />
+    <line x1="15" x2="15.01" y1="12" y2="12" />
+    <line x1="18" x2="18.01" y1="10" y2="10" />
     <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" />
   </svg>
 );
+
+/* Keyboard icon for the Type Master Pro tool */
 const Keyboard: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" /></svg>
 );
+
+/* ---- ICONS FOR THE SKILLS SECTION ---- */
 const FileCode: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="m10 12.5-2 2.5 2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></svg>
 );
@@ -137,7 +201,6 @@ const Sparkles: React.FC<SVGIconProps> = (props) => (
 const TrendingUp: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>
 );
-
 /* ============================================================
    DATA
    ============================================================ */
@@ -148,6 +211,8 @@ const NAV_LINKS = [
   { href: "#contact", label: "Contact" },
 ];
 
+/* SKILLS — grouped into four disciplines (16 skills total)
+   `level` = self-assessed proficiency (%) used for the progress bars */
 const SKILL_GROUPS = [
   {
     key: "dev",
@@ -201,13 +266,15 @@ const SKILL_GROUPS = [
 
 const TOTAL_SKILLS = SKILL_GROUPS.reduce((n, g) => n + g.skills.length, 0);
 
+/* SEPARATED PROJECTS DATA */
 const SEO_PROJECTS = [
+
   {
     url: "https://www.ninja-vapes.co.uk/",
     domain: "ninja-vapes.co.uk",
     name: "Ninja Vapes UK",
     desc: "UK online vape store design — e-liquids, pod kits, fast browsing layout, and user experience.",
-    img: "images/Ninja Vapes card image.png",
+    img: "C:\Users\AASHIR\Downloads\muhammad-aashir\muhammad-aashir-main\public\images\Ninja Vapes card image.png",
     imgFit: "contain",
     icon: Store,
     tags: ["E-commerce", "UI Design"],
@@ -262,6 +329,7 @@ const SEO_PROJECTS = [
     icon: Store,
     tags: ["Audio Streaming", "Technical SEO"],
   },
+
   {
     url: "https://www.epoxyres-it.co.uk/",
     domain: "epoxyres-it.co.uk",
@@ -282,9 +350,11 @@ const SEO_PROJECTS = [
     icon: Mountain,
     tags: ["Hospitality", "Booking Site"],
   },
+
 ];
 
 const WEB_DESIGN_PROJECTS = [
+
   {
     url: "https://aashir-nova-estates.vercel.app/",
     domain: "aashir-nova-estates.vercel.app",
@@ -327,6 +397,7 @@ const WEB_DESIGN_PROJECTS = [
   },
 ];
 
+/* WEB GAMES PROJECTS DATA — add more games here and they appear automatically */
 const WEB_GAMES_PROJECTS = [
   {
     url: "https://flappy-bird-by-aashir.vercel.app/",
@@ -340,6 +411,7 @@ const WEB_GAMES_PROJECTS = [
   },
 ];
 
+/* TOOLS I BUILT — add more tools here */
 const TOOLS_PROJECTS = [
   {
     url: "https://aashir-qr-generator.vercel.app/",
@@ -363,6 +435,7 @@ const TOOLS_PROJECTS = [
   },
 ];
 
+/* Project categories shown in the Projects section (tabs + groups) */
 const PROJECT_GROUPS = [
   { key: "seo", tab: "SEO", title: "SEO", accent: "Projects", desc: "Rankings, organic traffic and technical optimization for real client sites.", icon: FileSearch, label: "SEO", items: SEO_PROJECTS },
   { key: "web", tab: "Web Design", title: "Web Design &", accent: "Development", desc: "Live websites designed and built from scratch — from concept to deployment.", icon: Code2, label: "Web", items: WEB_DESIGN_PROJECTS },
@@ -374,535 +447,614 @@ const WHATSAPP_IMG = "/images/whatsapp.svg";
 const PROFILE_IMG = "https://z-cdn-media.chatglm.cn/files/20f88d85-236a-491b-9288-11ede87d363f.png?auth_key=1882906137-c210396973e54324af80563658ce48c0-0-f125cb28b7727a158eaf54bbff4f435b";
 
 /* ============================================================
-   GLOBAL STYLES — CAMERA SCROLL + ULTRA ANIMATION SYSTEM
+   GLOBAL STYLES (Inline CSS Injection)
    ============================================================ */
 const GlobalStyles: React.FC = () => (
   <style>{`
-    :root {
-      --accent: #6c5ce7;
-      --accent-soft: rgba(108, 92, 231, 0.12);
-      --accent-glow: rgba(108, 92, 231, 0.35);
-      --bg: #05050a;
-      --bg-elevated: #0c0c14;
-      --bg-card: #11111b;
-      --border: rgba(255,255,255,0.08);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-
     .pf-root {
       font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      color: #1e293b;
+      background-color: #ffffff;
       overflow-x: hidden;
       position: relative;
       min-height: 100vh;
-      perspective: 1200px;
     }
 
-    /* ===== SCROLL PROGRESS ===== */
     .scroll-progress {
       position: fixed;
-      top: 0; left: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #6c5ce7, #a78bfa, #c4b5fd);
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: #6c5ce7;
       z-index: 9999;
       width: 0%;
-      box-shadow: 0 0 20px var(--accent-glow);
-      transition: width 0.08s linear;
+      transition: width 0.1s ease-out;
     }
 
-    /* ===== CURSOR GLOW ===== */
     .cursor-glow {
       position: fixed;
-      top: 0; left: 0;
-      width: 600px; height: 600px;
+      top: 0;
+      left: 0;
+      width: 480px;
+      height: 480px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(108,92,231,0.12) 0%, transparent 65%);
+      background: radial-gradient(circle, rgba(108, 92, 231, 0.08) 0%, rgba(108, 92, 231, 0) 70%);
       pointer-events: none;
-      z-index: 5;
+      z-index: 10;
       transform: translate(-1000px, -1000px);
-      transition: transform 0.08s linear;
-      mix-blend-mode: screen;
-    }
-    @media (max-width: 1024px) { .cursor-glow { display: none; } }
-
-    /* ===== CAMERA SCENE ===== */
-    .camera-scene {
-      position: relative;
-      transform-style: preserve-3d;
+      transition: transform 0.05s linear;
     }
 
-    /* ===== NAV ===== */
-    .nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 50;
-      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
-      background: transparent;
-      border-bottom: 1px solid transparent;
+    @media (max-width: 1024px) {
+      .cursor-glow {
+        display: none;
+      }
     }
-    .nav.scrolled {
-      background: rgba(5,5,10,0.75);
-      backdrop-filter: blur(20px) saturate(1.4);
-      border-bottom-color: var(--border);
-      box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+
+    .nav-shadow {
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
+
+    .nav-shadow-scrolled {
+      box-shadow: 0 4px 20px -2px rgba(108, 92, 231, 0.1), 0 2px 10px -1px rgba(108, 92, 231, 0.05);
+      background-color: rgba(255, 255, 255, 0.85);
+    }
+
     .nav-link {
       position: relative;
-      padding: 0.4rem 0;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: color 0.3s;
+      padding: 0.5rem 0;
     }
+
     .nav-link::after {
       content: '';
       position: absolute;
-      bottom: -2px; left: 50%;
-      width: 0; height: 2px;
-      background: var(--accent);
-      transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: #6c5ce7;
+      transition: all 0.3s ease;
       transform: translateX(-50%);
-      border-radius: 2px;
     }
-    .nav-link:hover, .nav-link.active { color: #fff; }
-    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
 
-    /* ===== BUTTONS ===== */
-    .btn-primary {
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .btn-shine {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #6c5ce7, #8b7cf0);
-      color: #fff;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      border: none;
-      border-radius: 12px;
-      transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
-      box-shadow: 0 8px 30px -8px var(--accent-glow);
+      transition: all 0.3s ease;
     }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 40px -8px var(--accent-glow);
-    }
-    .btn-primary::before {
+
+    .btn-shine::before {
       content: '';
       position: absolute;
-      top: 0; left: -120%;
-      width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      top: 0;
+      left: -150%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+      );
       transform: skewX(-25deg);
     }
-    .btn-primary:hover::before { animation: shine 0.7s ease; }
-    @keyframes shine { 100% { left: 160%; } }
 
-    .btn-ghost {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      font-weight: 600;
-      transition: all 0.3s;
-    }
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      transform: translateY(-2px);
+    .btn-shine:hover::before {
+      animation: shine 0.75s ease;
     }
 
-    /* ===== HERO ===== */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      padding-top: 80px;
-    }
-    .hero-bg-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(100px);
-      pointer-events: none;
-      will-change: transform;
-    }
-    .hero-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(108,92,231,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(108,92,231,0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent);
-      pointer-events: none;
+    @keyframes shine {
+      100% {
+        left: 200%;
+      }
     }
 
-    /* Word reveal */
+    .hero-pattern {
+      background-color: #f8f9fc;
+      background-image: radial-gradient(rgba(108, 92, 231, 0.04) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+
+    .pulse-dot {
+      box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.4);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.7);
+      }
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 8px rgba(108, 92, 231, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(108, 92, 231, 0);
+      }
+    }
+
+    @keyframes textGlow {
+      0%, 100% {
+        text-shadow: 0 0 10px rgba(108, 92, 231, 0.1), 0 0 20px rgba(108, 92, 231, 0.05);
+      }
+      50% {
+        text-shadow: 0 0 15px rgba(108, 92, 231, 0.2), 0 0 30px rgba(108, 92, 231, 0.1);
+      }
+    }
+
+    .text-glow-anim {
+      animation: textGlow 3s infinite ease-in-out;
+    }
+
     .word-in {
-      display: inline-block;
       opacity: 0;
-      transform: translateY(40px) rotateX(40deg);
-      animation: wordReveal 0.9s cubic-bezier(0.16,1,0.3,1) forwards;
-      transform-origin: center bottom;
+      transform: translateY(20px);
+      animation: wordReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      display: inline-block;
     }
+
     @keyframes wordReveal {
-      to { opacity: 1; transform: translateY(0) rotateX(0); }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    /* Profile card 3D */
-    .profile-card {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      box-shadow:
-        0 40px 80px -20px rgba(0,0,0,0.6),
-        0 0 0 1px rgba(255,255,255,0.04),
-        inset 0 1px 0 rgba(255,255,255,0.06);
-      transition: transform 0.15s ease-out;
-      will-change: transform;
-    }
-    .profile-ring {
-      position: absolute;
-      inset: -3px;
-      border-radius: 26px;
-      background: conic-gradient(from 0deg, #6c5ce7, transparent 40%, transparent 60%, #a78bfa, #6c5ce7);
-      opacity: 0.5;
-      animation: spinSlow 18s linear infinite;
-      z-index: -1;
-      filter: blur(1px);
-    }
-    @keyframes spinSlow { to { transform: rotate(360deg); } }
-
-    /* Floating particles */
-    .particle {
-      position: absolute;
-      width: 4px; height: 4px;
-      background: var(--accent);
-      border-radius: 50%;
-      opacity: 0.4;
-      animation: floatParticle 8s ease-in-out infinite;
-    }
-    @keyframes floatParticle {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
-      50% { transform: translateY(-30px) scale(1.3); opacity: 0.7; }
+    .profile-shadow {
+      box-shadow: 0 20px 40px -15px rgba(108, 92, 231, 0.15), 0 15px 25px -10px rgba(108, 92, 231, 0.05);
     }
 
-    /* ===== MARQUEE ===== */
-    .marquee {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-elevated);
-      padding: 18px 0;
-      overflow: hidden;
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
+
+    .spin-slow {
+      animation: spinSlow 20s linear infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+
     .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 28s linear infinite;
+      animation: marquee 25s linear infinite;
     }
+
     @keyframes marquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* ===== SECTION BASE ===== */
-    .section {
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---- about feature cards ---- */
+    .skill-card {
       position: relative;
-      padding: 120px 0;
-      overflow: hidden;
-    }
-    .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 16px;
-      display: block;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* ===== CAMERA REVEAL ===== */
-    .cam-reveal {
-      opacity: 0;
-      transform: translateY(60px) scale(0.96);
-      transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
-      will-change: opacity, transform;
-    }
-    .cam-reveal.revealed {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-    .cam-reveal-left {
-      opacity: 0;
-      transform: translateX(-80px) rotateY(12deg);
-      transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
-    }
-    .cam-reveal-left.revealed {
-      opacity: 1;
-      transform: translateX(0) rotateY(0);
-    }
-    .cam-reveal-right {
-      opacity: 0;
-      transform: translateX(80px) rotateY(-12deg);
-      transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
-    }
-    .cam-reveal-right.revealed {
-      opacity: 1;
-      transform: translateX(0) rotateY(0);
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px -10px rgba(108, 92, 231, 0.12), 0 4px 12px -5px rgba(108, 92, 231, 0.05);
+      border-color: rgba(108, 92, 231, 0.3);
     }
 
-    /* Parallax layers */
-    .parallax-slow { will-change: transform; }
-    .parallax-fast { will-change: transform; }
-
-    /* ===== ABOUT ===== */
-    .about-img-wrap {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5);
-      transition: transform 0.2s ease-out;
-      will-change: transform;
+    .skill-card:hover .skill-icon {
+      background-color: #6c5ce7;
     }
-    .about-badge {
+
+    .skill-card:hover .skill-icon svg {
+      color: #ffffff;
+    }
+
+    .skill-card-glow {
       position: absolute;
-      bottom: 24px; left: 24px;
-      background: linear-gradient(135deg, #6c5ce7, #8b7cf0);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 10px 18px;
-      border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(108,92,231,0.4);
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(108, 92, 231, 0.05), transparent 40%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
     }
 
-    .trait-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
-      position: relative;
-      overflow: hidden;
-    }
-    .trait-card:hover {
-      border-color: rgba(108,92,231,0.4);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px -15px rgba(108,92,231,0.25);
-    }
-    .trait-card:hover .trait-icon {
-      background: var(--accent);
-      color: #fff;
-      transform: scale(1.08);
-    }
-    .trait-icon {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 14px;
-      transition: all 0.35s;
+    .skill-card:hover .skill-card-glow {
+      opacity: 1;
     }
 
-    /* ===== SKILLS ===== */
-    .skill-tab {
+    .rail-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(108, 92, 231, 0.02) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(108, 92, 231, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .ghost-heading {
+      position: absolute;
+      top: -60px;
+      left: -20px;
+      font-size: 140px;
+      font-weight: 900;
+      color: rgba(108, 92, 231, 0.03);
+      user-select: none;
+      pointer-events: none;
+      font-family: 'Geist', sans-serif;
+    }
+
+    @media (max-width: 640px) {
+      .ghost-heading {
+        font-size: 80px;
+        top: -40px;
+      }
+    }
+
+    @keyframes flash {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    .input-focus {
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .input-focus:focus {
+      border-color: #6c5ce7;
+      box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.15);
+    }
+
+    .card-shadow {
+      box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-shadow-hover:hover {
+      box-shadow: 0 20px 40px -15px rgba(108, 92, 231, 0.1);
+    }
+
+    .wa-float {
+      animation: bounceSlow 3s ease-in-out infinite;
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .toast {
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ============================================================
+       SKILLS SECTION — professional redesign
+       ============================================================ */
+    @keyframes sk2In {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sk2BarGrow {
+      from { width: 0; }
+    }
+
+    .sk-stat {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 999px;
+      padding: 6px 14px; font-size: 11.5px; font-weight: 600; color: #475569;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .sk-stat b { color: #6c5ce7; font-size: 13px; }
+
+    .sk2-side {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 1024px) {
+      .sk2-side { position: sticky; top: 100px; }
+    }
+
+    .sk2-tab {
       display: flex;
       align-items: center;
       gap: 14px;
       width: 100%;
       text-align: left;
-      padding: 16px 18px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
       cursor: pointer;
-      transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
-      color: inherit;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .skill-tab:hover {
-      border-color: rgba(108,92,231,0.35);
-      transform: translateX(6px);
+    .sk2-tab:hover {
+      border-color: rgba(108, 92, 231, 0.35);
+      transform: translateX(4px);
     }
-    .skill-tab.active {
-      border-color: var(--accent);
-      background: linear-gradient(135deg, rgba(108,92,231,0.15), rgba(108,92,231,0.04));
-      box-shadow: 0 12px 30px -12px var(--accent-glow);
-    }
-    .skill-tab-icon {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.3s;
-    }
-    .skill-tab.active .skill-tab-icon {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 8px 20px -6px var(--accent-glow);
+    .sk2-tab.active {
+      border-color: #6c5ce7;
+      background: linear-gradient(135deg, rgba(108, 92, 231, 0.06), rgba(108, 92, 231, 0.015));
+      box-shadow: 0 12px 26px -14px rgba(108, 92, 231, 0.4);
     }
 
-    .skill-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px;
+    .sk2-tab-icon {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(108, 92, 231, 0.09);
+      color: #6c5ce7;
+      flex-shrink: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sk2-tab.active .sk2-tab-icon {
+      background: #6c5ce7;
+      color: #ffffff;
+      box-shadow: 0 8px 16px -6px rgba(108, 92, 231, 0.55);
+    }
+
+    .sk2-tab-text { flex: 1; min-width: 0; }
+    .sk2-tab-title { display: block; font-size: 14px; font-weight: 600; color: #0f172a; line-height: 1.25; }
+    .sk2-tab.active .sk2-tab-title { color: #6c5ce7; }
+    .sk2-tab-sub {
+      display: block; font-size: 11.5px; color: #94a3b8; margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .sk2-tab-count {
+      font-family: monospace; font-size: 11px; font-weight: 700;
+      color: #6c5ce7; background: rgba(108, 92, 231, 0.09);
+      padding: 3px 9px; border-radius: 999px; flex-shrink: 0;
+    }
+
+    .sk2-tab-arrow {
+      width: 16px; height: 16px;
+      color: #cbd5e1;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+    .sk2-tab.active .sk2-tab-arrow { color: #6c5ce7; transform: translateX(3px); }
+
+    .sk2-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 26px 26px 14px;
+      box-shadow: 0 20px 45px -28px rgba(15, 23, 42, 0.18);
+      height: 100%;
+      animation: sk2In 0.45s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
       overflow: hidden;
-      animation: panelIn 0.5s cubic-bezier(0.16,1,0.3,1);
     }
-    .skill-panel::before {
+    .sk2-panel::before {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #6c5ce7, #a78bfa, transparent);
-    }
-    @keyframes panelIn {
-      from { opacity: 0; transform: translateY(20px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      top: 0; left: 0;
+      height: 3px; width: 100%;
+      background: linear-gradient(90deg, #6c5ce7, #a29bfe, transparent);
     }
 
-    .skill-row {
+    .sk2-panel-head {
       display: flex;
-      gap: 16px;
-      padding: 14px 10px;
-      border-radius: 14px;
-      transition: background 0.25s;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #eef2f7;
     }
-    .skill-row:hover { background: rgba(108,92,231,0.06); }
-    .skill-row + .skill-row { border-top: 1px solid rgba(255,255,255,0.04); }
+    .sk2-panel-icon {
+      width: 46px; height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #6c5ce7, #8b7cf0);
+      color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 20px -8px rgba(108, 92, 231, 0.55);
+      flex-shrink: 0;
+    }
+    .sk2-panel-head h3 { font-size: 17px; font-weight: 600; color: #0f172a; line-height: 1.25; }
+    .sk2-panel-head p { font-size: 12px; color: #64748b; margin-top: 2px; }
+    .sk2-panel-count {
+      margin-left: auto;
+      font-family: monospace; font-size: 11px; font-weight: 700;
+      color: #6c5ce7; background: rgba(108, 92, 231, 0.09);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
 
-    .skill-bar {
-      height: 6px;
-      background: rgba(255,255,255,0.06);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 10px;
+    .sk2-row {
+      display: flex;
+      gap: 14px;
+      padding: 11px 8px;
+      border-radius: 12px;
+      transition: background 0.25s ease;
     }
-    .skill-bar-fill {
+    .sk2-row:hover { background: rgba(108, 92, 231, 0.05); }
+    .sk2-row + .sk2-row { border-top: 1px solid #f4f6fb; }
+
+    .sk2-row-icon {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      background: #f1f5f9;
+      color: #6c5ce7;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sk2-row:hover .sk2-row-icon { background: #6c5ce7; color: #ffffff; }
+
+    .sk2-row-main { flex: 1; min-width: 0; }
+    .sk2-row-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sk2-row-title { font-size: 13.5px; font-weight: 600; color: #0f172a; }
+    .sk2-row-pct { font-family: monospace; font-size: 11px; font-weight: 700; color: #6c5ce7; }
+    .sk2-row-desc { font-size: 11.5px; color: #64748b; margin-top: 2px; margin-bottom: 9px; line-height: 1.45; }
+
+    .sk2-bar { height: 5px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+    .sk2-bar-fill {
       height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, #6c5ce7, #a78bfa);
-      transform-origin: left;
-      animation: barGrow 1.1s cubic-bezier(0.16,1,0.3,1) both;
-    }
-    @keyframes barGrow {
-      from { transform: scaleX(0); }
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+      animation: sk2BarGrow 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    /* ===== PROJECTS ===== */
+    /* ============================================================
+       PROJECTS SECTION — professional redesign
+       ============================================================ */
     .pj-tabs {
       display: inline-flex;
       flex-wrap: wrap;
-      gap: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 6px;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 5px;
       border-radius: 999px;
+      box-shadow: 0 6px 18px -12px rgba(15, 23, 42, 0.15);
     }
     .pj-tab {
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.3s;
+      font-size: 12px; font-weight: 600;
+      padding: 8px 16px; border-radius: 999px;
+      border: none; background: transparent;
+      color: #475569; cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex; align-items: center;
     }
-    .pj-tab:hover { color: #fff; background: rgba(108,92,231,0.1); }
+    .pj-tab:hover { color: #6c5ce7; background: rgba(108, 92, 231, 0.07); }
     .pj-tab.active {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 6px 20px -6px var(--accent-glow);
+      background: #6c5ce7; color: #ffffff;
+      box-shadow: 0 6px 14px -6px rgba(108, 92, 231, 0.55);
     }
+    .pj-tab-count {
+      opacity: 0.65; margin-left: 6px; font-weight: 500;
+      font-family: monospace; font-size: 10px;
+    }
+
+    .fw-group { animation: sk2In 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    .fw-group-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .fw-group-icon {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6c5ce7, #8b7cf0);
+      color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 16px -6px rgba(108, 92, 231, 0.5);
+      flex-shrink: 0;
+    }
+    .fw-group-title { font-size: 19px; font-weight: 600; color: #0f172a; line-height: 1.25; }
+    .fw-group-accent { color: #6c5ce7; }
+    .fw-group-desc { font-size: 12.5px; color: #64748b; margin-top: 2px; }
+    .fw-group-line { flex: 1; height: 1px; background: #e2e8f0; min-width: 24px; }
+    .fw-group-count {
+      font-family: monospace; font-size: 11px; font-weight: 700;
+      color: #6c5ce7; background: rgba(108, 92, 231, 0.09);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .fw-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 20px;
+    }
+    @media (min-width: 768px) { .fw-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1280px) { .fw-grid { grid-template-columns: repeat(3, 1fr); } }
 
     .fw-card {
       display: flex;
       flex-direction: column;
       height: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
       overflow: hidden;
       text-decoration: none;
       color: inherit;
-      transition: all 0.45s cubic-bezier(0.16,1,0.3,1);
-      position: relative;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+      animation: sk2In 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     .fw-card:hover {
-      transform: translateY(-10px) scale(1.02);
-      border-color: rgba(108,92,231,0.4);
-      box-shadow: 0 30px 60px -20px rgba(108,92,231,0.3);
+      transform: translateY(-6px);
+      border-color: rgba(108, 92, 231, 0.35);
+      box-shadow: 0 26px 50px -22px rgba(108, 92, 231, 0.3);
     }
+
     .fw-media {
       position: relative;
-      height: 200px;
+      height: 190px;
       overflow: hidden;
-      background: #0a0a12;
+      background: #f8fafc;
+      border-bottom: 1px solid #eef2f7;
     }
     .fw-media img {
-      width: 100%; height: 100%;
-      transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .fw-card:hover .fw-media img { transform: scale(1.08); }
+    .fw-card:hover .fw-media img { transform: scale(1.05); }
     .fw-media-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(5,5,10,0.7), transparent 55%);
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.38), transparent 55%);
       opacity: 0;
-      transition: opacity 0.4s;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
     }
     .fw-card:hover .fw-media-overlay { opacity: 1; }
 
     .fw-badge {
       position: absolute;
-      top: 14px; left: 14px;
+      top: 12px; left: 12px;
       display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(0,0,0,0.6);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      font-size: 10px; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 6px 12px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 10px;
       border-radius: 999px;
       z-index: 2;
     }
-    .fw-badge i {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: #22c55e;
-      animation: pulseDot 1.6s infinite;
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.3); }
-    }
+    .fw-badge i { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; animation: flash 1.5s infinite; }
 
     .fw-domain {
       position: absolute;
-      bottom: 14px; left: 14px;
-      max-width: calc(100% - 28px);
-      background: rgba(255,255,255,0.92);
-      color: #1e293b;
-      font-size: 11px; font-weight: 600;
+      bottom: 12px; left: 12px;
+      max-width: calc(100% - 24px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      color: #475569;
+      font-size: 10.5px; font-weight: 600;
       font-family: monospace;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 8px;
       white-space: nowrap;
       overflow: hidden;
@@ -910,115 +1062,97 @@ const GlobalStyles: React.FC = () => (
       z-index: 2;
     }
 
-    /* ===== CONTACT ===== */
-    .contact-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px;
-      box-shadow: 0 30px 60px -25px rgba(0,0,0,0.5);
-    }
-    .input-field {
-      width: 100%;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      color: var(--text);
-      font-size: 14px;
-      transition: all 0.3s;
-      outline: none;
-    }
-    .input-field:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(108,92,231,0.15);
-      background: rgba(108,92,231,0.04);
-    }
-    .input-field::placeholder { color: var(--text-dim); }
+    .fw-body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 18px; }
 
-    /* ===== FOOTER ===== */
-    .footer {
-      border-top: 1px solid var(--border);
-      background: var(--bg-elevated);
-      padding: 80px 0 40px;
+    .fw-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
     }
-
-    /* ===== WHATSAPP FLOAT ===== */
-    .wa-float {
-      position: fixed;
-      bottom: 28px; left: 28px;
-      z-index: 40;
-      animation: floatY 3.5s ease-in-out infinite;
+    .fw-index {
+      font-family: monospace; font-size: 10px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #94a3b8; font-weight: 600;
     }
-    @keyframes floatY {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-    .wa-btn {
-      width: 56px; height: 56px;
-      border-radius: 18px;
-      background: #25D366;
+    .fw-cat-icon {
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      background: rgba(108, 92, 231, 0.09);
+      color: #6c5ce7;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 12px 30px -8px rgba(37,211,102,0.5);
-      transition: all 0.3s;
-    }
-    .wa-btn:hover { transform: scale(1.1); }
-
-    /* ===== TOAST ===== */
-    .toast {
-      position: fixed;
-      bottom: 32px; right: 32px;
-      z-index: 60;
-      background: var(--bg-card);
-      border: 1px solid rgba(108,92,231,0.3);
-      padding: 16px 24px;
-      border-radius: 14px;
-      box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5);
-      transform: translateY(100px);
-      opacity: 0;
-      transition: all 0.45s cubic-bezier(0.16,1,0.3,1);
-      display: flex; align-items: center; gap: 12px;
-    }
-    .toast.show { transform: translateY(0); opacity: 1; }
-
-    /* ===== STATS ===== */
-    .stat-num {
-      font-size: 2.5rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #fff, #a78bfa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
     }
 
-    /* ===== UTILS ===== */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
+    .fw-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 16px; font-weight: 600; color: #0f172a;
+      margin-bottom: 6px;
+      transition: color 0.3s ease;
     }
-    @media (min-width: 1280px) {
-      .container { max-width: 1280px; }
+    .fw-title .fw-title-text {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .fw-title svg {
+      width: 15px; height: 15px;
+      color: #94a3b8;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+    .fw-card:hover .fw-title { color: #6c5ce7; }
+    .fw-card:hover .fw-title svg { color: #6c5ce7; transform: translate(2px, -2px); }
+
+    .fw-desc {
+      font-size: 12.5px; line-height: 1.6; color: #64748b;
+      margin-bottom: 14px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    /* Reduce motion */
-    @media (prefers-reduced-motion: reduce) {
-      .cam-reveal, .cam-reveal-left, .cam-reveal-right,
-      .word-in, .skill-bar-fill, .profile-ring {
-        animation: none !important;
-        transition: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-      }
+    .fw-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .fw-tag {
+      font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em;
+      font-weight: 600; color: #6c5ce7;
+      background: rgba(108, 92, 231, 0.07);
+      border: 1px solid rgba(108, 92, 231, 0.16);
+      padding: 3px 9px; border-radius: 999px;
+    }
+
+    .fw-foot {
+      margin-top: auto;
+      padding-top: 13px;
+      border-top: 1px solid #f1f5f9;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .fw-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: #6c5ce7;
+    }
+    .fw-cta svg { width: 13px; height: 13px; transition: transform 0.3s ease; }
+    .fw-card:hover .fw-cta svg { transform: translateX(4px); }
+    .fw-arrow-circle {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 1px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: center;
+      color: #94a3b8;
+      transition: all 0.3s ease;
+    }
+    .fw-arrow-circle svg { width: 13px; height: 13px; }
+    .fw-card:hover .fw-arrow-circle {
+      background: #6c5ce7; border-color: #6c5ce7; color: #ffffff;
     }
   `}</style>
 );
-
 /* ============================================================
-   HELPERS
+   SMALL UI HELPERS
    ============================================================ */
-const WordReveal: React.FC<{ text: string; delay?: number; className?: string }> = ({ text, delay = 0, className = "" }) => {
+interface WordRevealProps {
+  text: string;
+  delay?: number;
+  className?: string;
+}
+
+const WordReveal: React.FC<WordRevealProps> = ({ text, delay = 0, className = "" }) => {
   const words = text.split(" ");
   return (
     <>
@@ -1026,7 +1160,7 @@ const WordReveal: React.FC<{ text: string; delay?: number; className?: string }>
         <span
           key={i}
           className={`word-in ${className}`}
-          style={{ animationDelay: `${delay + i * 0.09}s`, marginRight: "0.3em" }}
+          style={{ animationDelay: `${delay + i * 0.08}s`, marginRight: "0.28em" }}
         >
           {w}
         </span>
@@ -1039,7 +1173,10 @@ const LinkedInIcon: React.FC<{ className?: string }> = ({ className }) => (
   <LinkedIn className={className} strokeWidth={1.8} />
 );
 
-/* Project Card */
+/* ------------------------------------------------------------
+   Project card — professional case-study card used by every
+   project category in the "Featured Work" section.
+   ------------------------------------------------------------ */
 interface ProjectCardProps {
   p: any;
   label: string;
@@ -1055,18 +1192,19 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ p, label, index, total }) => 
       href={p.url}
       target="_blank"
       rel="noopener noreferrer"
-      title={`View ${p.name}`}
-      className="fw-card group"
-      style={{ animationDelay: `${index * 0.07}s` }}
+      title={`View ${p.name} — ${p.domain}`}
+      className="fw-card group select-none"
+      style={{ animationDelay: `${index * 0.06}s` }}
     >
-      <div className="fw-media" style={cover ? {} : { background: "#0a0a12", padding: "20px" }}>
+      {/* media banner */}
+      <div className="fw-media" style={cover ? {} : { background: "#ffffff", padding: "18px" }}>
         <img
           src={p.img}
-          alt={p.name}
+          alt={`${p.name} — ${p.desc}`}
           width={480}
           height={260}
-          draggable={false}
-          style={{ objectFit: cover ? "cover" : p.imgFit === "scale-down" ? "scale-down" : "contain" }}
+          draggable="false"
+          style={{ objectFit: cover ? "cover" : (p.imgFit === "scale-down" ? "scale-down" : "contain") }}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
@@ -1076,40 +1214,29 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ p, label, index, total }) => 
         <div className="fw-domain">{p.domain}</div>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "22px 22px 20px" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-          <span style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--text-dim)", fontWeight: 600 }}>
-            {label} · {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-          </span>
-          <span style={{ width: 28, height: 28, borderRadius: 8, background: "var(--accent-soft)", color: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-          </span>
+      {/* body */}
+      <div className="fw-body">
+        <div className="fw-meta">
+          <span className="fw-index">{label} · {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
+          <span className="fw-cat-icon"><Icon className="w-3.5 h-3.5" aria-hidden="true" /></span>
         </div>
 
-        <h4 style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 17, fontWeight: 600, marginBottom: 8, color: "#f1f5f9", transition: "color 0.3s" }}>
-          <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{p.name}</span>
-          <ArrowUpRight style={{ width: 15, height: 15, color: "var(--text-dim)", flexShrink: 0, transition: "all 0.3s" }} />
+        <h4 className="fw-title font-geist">
+          <span className="fw-title-text">{p.name}</span>
+          <ArrowUpRight aria-hidden="true" />
         </h4>
 
-        <p style={{ fontSize: 13, lineHeight: 1.6, color: "var(--text-muted)", marginBottom: 16, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-          {p.desc}
-        </p>
+        <p className="fw-desc">{p.desc}</p>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 18 }}>
-          {p.tags.map((tag: string) => (
-            <span key={tag} style={{ fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, color: "var(--accent)", background: "var(--accent-soft)", border: "1px solid rgba(108,92,231,0.2)", padding: "4px 10px", borderRadius: 999 }}>
-              {tag}
-            </span>
+        <div className="fw-tags">
+          {p.tags.map((tag) => (
+            <span key={tag} className="fw-tag">{tag}</span>
           ))}
         </div>
 
-        <div style={{ marginTop: "auto", paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.05)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--accent)" }}>
-            View Project <ArrowRight style={{ width: 13, height: 13 }} />
-          </span>
-          <span style={{ width: 32, height: 32, borderRadius: "50%", border: "1px solid var(--border)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-dim)", transition: "all 0.3s" }}>
-            <ArrowUpRight style={{ width: 13, height: 13 }} />
-          </span>
+        <div className="fw-foot">
+          <span className="fw-cta">View Project <ArrowRight aria-hidden="true" /></span>
+          <span className="fw-arrow-circle"><ArrowUpRight aria-hidden="true" /></span>
         </div>
       </div>
     </a>
@@ -1117,7 +1244,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ p, label, index, total }) => 
 };
 
 /* ============================================================
-   MAIN APP
+   MAIN COMPONENT
    ============================================================ */
 export default function App() {
   const [navScrolled, setNavScrolled] = useState(false);
@@ -1128,74 +1255,53 @@ export default function App() {
   const [projectTab, setProjectTab] = useState("all");
   const [activeSkillGroup, setActiveSkillGroup] = useState(SKILL_GROUPS[0].key);
 
-  const activeSkill = SKILL_GROUPS.find((g) => g.key === activeSkillGroup) || SKILL_GROUPS[0];
+  const activeSkill =
+    SKILL_GROUPS.find((g) => g.key === activeSkillGroup) || SKILL_GROUPS[0];
 
   const progressBarRef = useRef<HTMLDivElement>(null);
   const cursorGlowRef = useRef<HTMLDivElement>(null);
-  const heroImgRef = useRef<HTMLDivElement>(null);
-  const aboutImgRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef<HTMLDivElement>(null);
 
-  /* ---- Camera scroll + progress + nav ---- */
+  /* ---- scroll progress + nav shadow + active section ---- */
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll("section[id]"));
-    let ticking = false;
-
     const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = pct + "%";
+      }
+      setNavScrolled(scrollTop > 50);
 
-        if (progressBarRef.current) {
-          progressBarRef.current.style.width = pct + "%";
+      let current = "";
+      sections.forEach((section) => {
+        const top = (section as HTMLElement).offsetTop - 200;
+        if (scrollTop >= top) {
+          const id = section.getAttribute("id");
+          if (id) current = id;
         }
-        setNavScrolled(scrollTop > 40);
-
-        // Active section
-        let current = "";
-        sections.forEach((section) => {
-          const top = (section as HTMLElement).offsetTop - 220;
-          if (scrollTop >= top) {
-            const id = section.getAttribute("id");
-            if (id) current = id;
-          }
-        });
-        setActiveSection(current);
-
-        // Parallax orbs
-        document.querySelectorAll(".parallax-slow").forEach((el) => {
-          (el as HTMLElement).style.transform = `translateY(${scrollTop * 0.15}px)`;
-        });
-        document.querySelectorAll(".parallax-fast").forEach((el) => {
-          (el as HTMLElement).style.transform = `translateY(${scrollTop * 0.28}px)`;
-        });
-
-        ticking = false;
       });
+      setActiveSection(current);
     };
-
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* ---- Cursor glow ---- */
+  /* ---- cursor glow ---- */
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
       if (cursorGlowRef.current) {
-        cursorGlowRef.current.style.transform = `translate(${e.clientX - 300}px, ${e.clientY - 300}px)`;
+        cursorGlowRef.current.style.transform = `translate(${e.clientX - 240}px, ${e.clientY - 240}px)`;
       }
     };
     window.addEventListener("mousemove", onMove);
     return () => window.removeEventListener("mousemove", onMove);
   }, []);
 
-  /* ---- Camera reveal observer ---- */
+  /* ---- reveal on scroll (IntersectionObserver) ---- */
   useEffect(() => {
-    const els = document.querySelectorAll(".cam-reveal, .cam-reveal-left, .cam-reveal-right");
+    const els = document.querySelectorAll(".reveal-on-scroll");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -1205,24 +1311,10 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
     );
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [projectTab, activeSkillGroup]);
-
-  /* ---- 3D tilt helpers ---- */
-  const handleTilt = useCallback((e: React.MouseEvent<HTMLDivElement>, ref: React.RefObject<HTMLDivElement>, intensity = 10) => {
-    const card = ref.current;
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    card.style.transform = `perspective(1000px) rotateY(${px * intensity}deg) rotateX(${-py * intensity}deg) scale(1.03)`;
-  }, []);
-
-  const resetTilt = useCallback((ref: React.RefObject<HTMLDivElement>) => {
-    if (ref.current) ref.current.style.transform = "";
   }, []);
 
   const showToast = (message: string) => {
@@ -1238,7 +1330,7 @@ export default function App() {
     }
     setIsSubmitting(true);
     try {
-      const endpoint = (import.meta as any).env?.VITE_CONTACT_FORM_ENDPOINT;
+      const endpoint = (import.meta as any).env.VITE_CONTACT_FORM_ENDPOINT;
       if (!endpoint || endpoint.includes("YOUR_FORM_ID")) {
         throw new Error("Form endpoint not configured");
       }
@@ -1250,7 +1342,7 @@ export default function App() {
       if (!res.ok) throw new Error("Request failed");
       showToast("Message sent successfully! I'll get back to you soon.");
       setFormData({ name: "", email: "", message: "" });
-    } catch {
+    } catch (err) {
       showToast("Couldn't send right now — please email me directly instead.");
     } finally {
       setIsSubmitting(false);
@@ -1260,61 +1352,85 @@ export default function App() {
   const scrollToHash = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const target = document.querySelector(href);
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  /* ---- about image 3D tilt ---- */
+  const aboutImgRef = useRef<HTMLDivElement>(null);
+  const onAboutMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const card = aboutImgRef.current;
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(1000px) rotateY(${px * 8}deg) rotateX(${-py * 8}deg) scale(1.02)`;
+  };
+  const onAboutLeave = () => {
+    if (aboutImgRef.current) {
+      aboutImgRef.current.style.transform = "";
+    }
   };
 
   return (
     <div className="pf-root">
       <GlobalStyles />
 
+      {/* scroll progress + cursor glow */}
       <div ref={progressBarRef} className="scroll-progress" />
       <div ref={cursorGlowRef} className="cursor-glow" />
 
-      {/* ========== NAV ========== */}
-      <nav className={`nav ${navScrolled ? "scrolled" : ""}`}>
-        <div className="container">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", height: 72 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <div style={{ width: 38, height: 38, background: "linear-gradient(135deg,#6c5ce7,#8b7cf0)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", boxShadow: "0 4px 16px rgba(108,92,231,0.4)" }}>
-                <img src="images/updated img logo.webp" alt="Logo" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      {/* ========== NAVIGATION ========== */}
+      <nav
+        className={`fixed top-0 left-0 right-0 z-40 bg-white/80 backdrop-blur-xl border-b border-border-light ${navScrolled ? "nav-shadow-scrolled" : "nav-shadow"
+          }`}
+        style={{ transition: "box-shadow .3s ease" }}
+      >
+        <div className="max-w-screen-2xl mx-auto px-6">
+          <div className="grid grid-cols-12 items-center h-16 sm:h-[4.5rem]">
+            <div className="col-span-4 flex items-center gap-3">
+              <div className="w-9 h-9 bg-accent rounded-lg flex items-center justify-center shadow-sm overflow-hidden">
+                <img
+                  src="images\updated img logo.webp"
+                  alt="Logo"
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <span style={{ fontWeight: 600, letterSpacing: "-0.02em", display: "none" }} className="sm:block">
+              <span className="font-geist font-semibold text-text-primary tracking-tight hidden sm:block">
                 Muhammad Aashir
               </span>
             </div>
-
-            <div style={{ display: "none", alignItems: "center", gap: 32 }} className="md:flex">
+            <div className="col-span-4 hidden md:flex items-center justify-center gap-8">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={(e) => scrollToHash(e, link.href)}
-                  className={`nav-link ${activeSection === link.href.slice(1) ? "active" : ""}`}
+                  className={`nav-link text-sm font-medium transition-colors ${activeSection === link.href.slice(1)
+                    ? "text-accent font-semibold active"
+                    : "text-text-secondary hover:text-accent"
+                    }`}
                 >
                   {link.label}
                 </a>
               ))}
             </div>
-
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 }}>
+            <div className="col-span-8 md:col-span-4 flex items-center justify-end gap-3">
               <a
                 href="https://wa.me/923203530366"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "var(--text-muted)", fontWeight: 500, padding: "8px 12px", borderRadius: 10, transition: "color 0.3s" }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
+                className="flex items-center gap-2 text-sm text-text-secondary hover:text-accent transition-colors font-medium px-3 py-2 rounded-lg"
               >
-                <img src={WHATSAPP_IMG} alt="WhatsApp" style={{ width: 16, height: 16 }} loading="lazy" />
+                <img src={WHATSAPP_IMG} alt="WhatsApp" className="w-4 h-4" loading="lazy" referrerPolicy="no-referrer" />
                 <span className="hidden sm:inline">WhatsApp</span>
               </a>
               <a
                 href="https://www.linkedin.com/in/muhammad-aashir-a8328a355/"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "var(--text-muted)", fontWeight: 500, padding: "8px 12px", borderRadius: 10, transition: "color 0.3s" }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
+                className="flex items-center gap-2 text-sm text-text-secondary hover:text-accent transition-colors font-medium px-3 py-2 rounded-lg"
               >
                 <LinkedInIcon className="w-4 h-4" />
                 <span className="hidden sm:inline">LinkedIn</span>
@@ -1322,8 +1438,7 @@ export default function App() {
               <a
                 href="#contact"
                 onClick={(e) => scrollToHash(e, "#contact")}
-                className="btn-primary"
-                style={{ fontSize: 12, padding: "11px 22px", textTransform: "uppercase" }}
+                className="btn-shine bg-accent text-white text-xs font-semibold tracking-wide uppercase py-2.5 px-5 rounded-lg hover:bg-accent-dark transition-colors shadow-sm"
               >
                 Hire Me
               </a>
@@ -1333,110 +1448,112 @@ export default function App() {
       </nav>
 
       {/* ========== HERO ========== */}
-      <section className="hero">
-        <div className="hero-grid" />
-        <div className="hero-bg-orb parallax-slow" style={{ top: -80, right: -100, width: 520, height: 520, background: "#6c5ce7", opacity: 0.18 }} />
-        <div className="hero-bg-orb parallax-fast" style={{ bottom: -60, left: -80, width: 420, height: 420, background: "#16a34a", opacity: 0.1 }} />
+      <section className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-bg-secondary hero-pattern">
+        <div
+          className="absolute top-20 right-0 w-[500px] h-[500px] rounded-full opacity-[0.06] pointer-events-none float-animation"
+          style={{ background: "#16A34A", filter: "blur(120px)", animationDuration: "8s" }}
+        />
+        <div
+          className="absolute bottom-10 left-0 w-[400px] h-[400px] rounded-full opacity-[0.05] pointer-events-none float-animation"
+          style={{ background: "var(--color-accent)", filter: "blur(120px)", animationDuration: "10s", animationDelay: "1s" }}
+        />
 
-        {/* floating particles */}
-        {[...Array(8)].map((_, i) => (
-          <div
-            key={i}
-            className="particle"
-            style={{
-              top: `${15 + i * 10}%`,
-              left: `${8 + (i % 4) * 22}%`,
-              animationDelay: `${i * 0.7}s`,
-              animationDuration: `${6 + i}s`,
-            }}
-          />
-        ))}
-
-        <div className="container" style={{ position: "relative", zIndex: 2 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 48, alignItems: "center" }} className="lg:grid-cols-2">
-            <div style={{ order: 2 }} className="lg:order-1">
-              <div className="cam-reveal" style={{ transitionDelay: "0.05s" }}>
-                <div style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "var(--accent-soft)", border: "1px solid rgba(108,92,231,0.3)", borderRadius: 999, padding: "8px 16px", marginBottom: 28 }}>
-                  <span style={{ width: 8, height: 8, background: "var(--accent)", borderRadius: "50%", boxShadow: "0 0 0 0 rgba(108,92,231,0.5)", animation: "pulseDot 2s infinite" }} />
-                  <span style={{ fontSize: 12, fontWeight: 600, color: "#c4b5fd", letterSpacing: "0.04em" }}>Available for Work</span>
+        <div className="max-w-screen-2xl mx-auto px-6 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+            <div className="lg:pr-12 xl:pr-20 order-2 lg:order-1">
+              <div className="reveal-on-scroll animate-delay-[0.1s]">
+                <div className="inline-flex items-center gap-2 bg-accent-light border border-purple-200 rounded-full px-4 py-2 mb-8" style={{ borderColor: "rgba(108,92,231,0.25)" }}>
+                  <span className="relative w-2 h-2 bg-accent rounded-full pulse-dot" />
+                  <span className="text-xs font-semibold tracking-wide text-accent-dark">Available for Work</span>
                 </div>
               </div>
 
-              <h1 style={{ fontWeight: 700, lineHeight: 1.05, marginBottom: 24, perspective: 800 }}>
-                <div style={{ fontSize: "clamp(1.4rem, 3vw, 1.8rem)", color: "var(--text-muted)", marginBottom: 4 }}>
-                  <WordReveal text="Hi, I'm" delay={0.15} />
-                </div>
-                <div style={{ fontSize: "clamp(2.8rem, 7vw, 4.5rem)", background: "linear-gradient(135deg, #fff 30%, #a78bfa)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-                  <WordReveal text="Muhammad" delay={0.35} />
-                </div>
-                <div style={{ fontSize: "clamp(2.2rem, 5.5vw, 3.6rem)", color: "#e2e8f0" }}>
-                  <WordReveal text="Aashir" delay={0.55} />
-                </div>
+              <h1 className="font-geist font-semibold clamp-hero tracking-tight leading-[1.1] mb-6" style={{ perspective: "800px" }}>
+                <div><WordReveal text="Hi, I'm" delay={0.80} className="text-3xl" /></div>
+                <div><WordReveal text="Muhammad" delay={0.35} className="text-6xl text-accent text-glow-anim" /></div>
+                <div><WordReveal text="Aashir" delay={0.55} className="text-5xl" /></div>
               </h1>
 
-              <p className="cam-reveal" style={{ fontSize: "clamp(1rem, 2vw, 1.2rem)", color: "var(--text-muted)", lineHeight: 1.7, maxWidth: 480, marginBottom: 36, transitionDelay: "0.7s" }}>
-                A passionate professional dedicated to creating impactful solutions and driving innovation through technology and creativity.
+              <p
+                className="reveal-on-scroll text-lg lg:text-xl font-normal text-text-secondary leading-relaxed max-w-lg mb-10"
+                style={{ transitionDelay: "0.75s" }}
+              >
+                A passionate professional dedicated to creating impactful solutions and driving innovation through
+                technology and creativity.
               </p>
 
-              <div className="cam-reveal" style={{ display: "flex", flexWrap: "wrap", gap: 14, transitionDelay: "0.85s" }}>
+              <div className="reveal-on-scroll flex flex-wrap gap-4" style={{ transitionDelay: "0.9s" }}>
                 <a
                   href="#projects"
                   onClick={(e) => scrollToHash(e, "#projects")}
-                  className="btn-primary"
-                  style={{ fontSize: 13, padding: "16px 28px", display: "inline-flex", alignItems: "center", gap: 10, textTransform: "uppercase" }}
+                  className="btn-shine group bg-accent text-white text-xs font-semibold tracking-wide uppercase py-4 px-8 rounded-lg hover:bg-accent-dark transition-colors inline-flex items-center gap-3 shadow-sm"
+                  style={{ boxShadow: "0 8px 24px rgba(108,92,231,0.25)" }}
                 >
                   View My Work
-                  <ArrowRight style={{ width: 16, height: 16 }} />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/muhammad-aashir-a8328a355/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost"
-                  style={{ fontSize: 13, padding: "16px 28px", display: "inline-flex", alignItems: "center", gap: 10, textTransform: "uppercase" }}
+                  className="btn-shine group border-2 border-border-light text-text-primary text-xs font-semibold tracking-wide uppercase py-4 px-8 rounded-lg hover:border-accent transition-all inline-flex items-center gap-3"
                 >
                   <LinkedInIcon className="w-4 h-4" />
                   LinkedIn Profile
                 </a>
               </div>
 
-              <div className="cam-reveal" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, marginTop: 56, paddingTop: 40, borderTop: "1px solid var(--border)", transitionDelay: "1s" }}>
+              <div
+                className=" grid grid-cols-3 gap-6 mt-14 pt-10 border-t border-border-light"
+                style={{ transitionDelay: "1.05s" }}
+              >
                 {[
                   ["2+", "Years Exp."],
                   ["10+", "Projects"],
                   ["100%", "Dedication"],
                 ].map(([num, label]) => (
                   <div key={label}>
-                    <div className="stat-num">{num}</div>
-                    <div style={{ fontSize: 11, color: "var(--text-dim)", marginTop: 4, textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 500 }}>{label}</div>
+                    <div className="font-geist font-semibold text-3xl tracking-tight text-text-primary">{num}</div>
+                    <div className="text-xs text-text-tertiary mt-1 uppercase tracking-wide font-medium">{label}</div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Profile */}
-            <div style={{ order: 1, display: "flex", justifyContent: "center" }} className="lg:order-2 lg:justify-end">
-              <div className="cam-reveal" style={{ position: "relative", transitionDelay: "0.25s" }}>
-                <div className="profile-ring" />
+            <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
+              <div className="reveal-on-scroll relative" style={{ transitionDelay: "0.3s" }}>
+                <div className="absolute -top-5 -left-5 w-20 h-20 border-2 rounded-2xl float-animation" style={{ borderColor: "rgba(108,92,231,0.18)" }} />
                 <div
-                  ref={heroImgRef}
-                  className="profile-card"
-                  onMouseMove={(e) => handleTilt(e, heroImgRef, 12)}
-                  onMouseLeave={() => resetTilt(heroImgRef)}
-                  style={{ width: "min(380px, 85vw)", height: "min(440px, 95vw)" }}
-                >
+                  className="absolute -bottom-4 -right-4 w-14 h-14 border-2 border-border-light rounded-xl float-animation bg-white"
+                  style={{ animationDelay: "1s" }}
+                />
+                <div className="absolute top-1/2 -right-6 w-3 h-3 bg-accent rounded-full float-animation" style={{ animationDelay: "0.5s" }} />
+                <div
+                  className="absolute -top-3 right-12 w-8 h-8 bg-accent-light rounded-lg float-animation"
+                  style={{ animationDelay: "1.5s" }}
+                />
+                <div
+                  className="absolute -inset-3 rounded-[28px] pointer-events-none spin-slow"
+                  style={{
+                    background: "conic-gradient(from 0deg, #6c5ce7, transparent 30%, transparent 70%, #6c5ce7)",
+                    opacity: 0.25,
+                    filter: "blur(2px)",
+                  }}
+                />
+
+                <div className="relative w-72 h-80 sm:w-80 sm:h-[360px] lg:w-[380px] lg:h-[420px] rounded-2xl overflow-hidden profile-shadow bg-white border border-border-light">
                   <img
-                    src="images/flipped Blue coloured profile img.jpg"
-                    alt="Muhammad Aashir"
-                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+                    src="images\flipped Blue coloured profile img.jpg"
+                    alt="Muhammad Aashir - Professional Profile Photo"
+                    className="w-full h-full object-cover object-top"
                     loading="eager"
                     referrerPolicy="no-referrer"
                   />
-                  <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "35%", background: "linear-gradient(to top, rgba(5,5,10,0.95), transparent)" }} />
-                  <div style={{ position: "absolute", bottom: 22, left: 22, right: 22 }}>
-                    <div style={{ background: "rgba(17,17,27,0.85)", backdropFilter: "blur(12px)", border: "1px solid var(--border)", borderRadius: 14, padding: "14px 18px" }}>
-                      <div style={{ fontSize: 15, fontWeight: 600 }}>Muhammad Aashir</div>
-                      <div style={{ fontSize: 12, color: "var(--accent)", marginTop: 2, fontWeight: 500 }}>Professional · Creative · Innovative</div>
+                  <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-white via-white/60 to-transparent" />
+                  <div className="absolute bottom-5 left-5 right-5">
+                    <div className="bg-white/90 backdrop-blur-md border border-border-light rounded-xl px-5 py-3.5 shadow-lg">
+                      <div className="text-sm font-semibold text-text-primary">Muhammad Aashir</div>
+                      <div className="text-xs text-accent font-medium mt-0.5">Professional · Creative · Innovative</div>
                     </div>
                   </div>
                 </div>
@@ -1447,63 +1564,68 @@ export default function App() {
       </section>
 
       {/* ========== MARQUEE ========== */}
-      <div className="marquee">
-        <div className="marquee-track">
+      <div className="border-y border-border-light bg-white py-5 overflow-hidden">
+        <div className="flex marquee-track" style={{ width: "max-content" }}>
           {[0, 1].map((rep) => (
-            <div key={rep} style={{ display: "flex", alignItems: "center", gap: 32, padding: "0 16px" }}>
-              {["WEB DEVELOPMENT", "SEO OPTIMIZATION", "PROBLEM SOLVING", "CREATIVE DESIGN", "TEAM COLLABORATION", "STRATEGIC THINKING", "TECHNOLOGY"].map((word) => (
-                <React.Fragment key={word}>
-                  <span style={{ fontSize: 13, color: "var(--text-dim)", fontWeight: 500, letterSpacing: "0.12em" }}>{word}</span>
-                  <span style={{ color: "var(--accent)", fontSize: 10 }}>✦</span>
-                </React.Fragment>
-              ))}
+            <div key={rep} className="flex items-center gap-8 px-4">
+              {["WEB DEVELOPMENT", "SEO OPTIMIZATION", "PROBLEM SOLVING", "CREATIVE DESIGN", "TEAM COLLABORATION", "STRATEGIC THINKING", "TECHNOLOGY"].map(
+                (word) => (
+                  <React.Fragment key={word}>
+                    <span className="text-sm text-text-tertiary font-medium tracking-wide">{word}</span>
+                    <span className="text-accent">✦</span>
+                  </React.Fragment>
+                )
+              )}
             </div>
           ))}
         </div>
       </div>
 
       {/* ========== ABOUT ========== */}
-      <section id="about" className="section" style={{ background: "var(--bg)" }}>
-        <div className="container">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 64, alignItems: "center" }} className="lg:grid-cols-2">
-            <div className="cam-reveal-left">
+      <section id="about" className="py-24 lg:py-32 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="reveal-on-scroll">
               <div
                 ref={aboutImgRef}
-                className="about-img-wrap"
-                onMouseMove={(e) => handleTilt(e, aboutImgRef, 8)}
-                onMouseLeave={() => resetTilt(aboutImgRef)}
-                style={{ aspectRatio: "4/5" }}
+                onMouseMove={onAboutMove}
+                onMouseLeave={onAboutLeave}
+                className="relative aspect-[4/5] rounded-2xl overflow-hidden card-shadow bg-bg-secondary"
+                style={{ transition: "transform .3s ease-out" }}
               >
-                <img
-                  src="images/Blue coloured profile img.jfif"
-                  alt="Muhammad Aashir"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
-                  referrerPolicy="no-referrer"
-                />
-                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.45), transparent 50%)" }} />
-                <div className="about-badge">Web Strategist & Architect</div>
+                <img src="images\Blue coloured profile img.jfif" alt="Muhammad Aashir" className="w-full h-full object-cover object-top" referrerPolicy="no-referrer" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+                <div className="absolute bottom-6 left-6">
+                  <div className="bg-accent text-white text-xs font-bold tracking-wide uppercase px-5 py-2.5 rounded-lg shadow-md">
+                    Web Strategist & Architect
+                  </div>
+                </div>
               </div>
             </div>
 
             <div>
-              <div className="cam-reveal">
-                <span className="section-label">About Me</span>
-                <h2 style={{ fontSize: "clamp(1.9rem, 4vw, 2.8rem)", fontWeight: 700, lineHeight: 1.15, marginBottom: 28, letterSpacing: "-0.02em" }}>
-                  Driven by curiosity,<br />
-                  powered by <span style={{ color: "var(--accent)" }}>passion</span>
+              <div className="reveal-on-scroll">
+                <span className="text-[10px] font-bold tracking-widest uppercase text-accent mb-4 block">About Me</span>
+                <h2 className="font-geist font-semibold text-3xl sm:text-4xl tracking-tight leading-[1.15] mb-8">
+                  Driven by curiosity,
+                  <br />
+                  powered by <span className="text-accent">passion</span>
                 </h2>
               </div>
 
-              <div className="cam-reveal" style={{ transitionDelay: "0.1s" }}>
-                <p style={{ fontSize: 16, color: "var(--text-muted)", lineHeight: 1.75, marginBottom: 18 }}>
-                  I'm Muhammad Aashir — a motivated professional with a keen eye for detail and a deep commitment to excellence. I believe in continuous learning and pushing boundaries to deliver outstanding results.
+              <div className="reveal-on-scroll space-y-5" style={{ transitionDelay: "0.1s" }}>
+                <p className="text-base font-normal text-text-secondary leading-relaxed">
+                  I'm Muhammad Aashir — a motivated professional with a keen eye for detail and a deep commitment to
+                  excellence. I believe in continuous learning and pushing boundaries to deliver outstanding results.
                 </p>
-                <p style={{ fontSize: 16, color: "var(--text-muted)", lineHeight: 1.75, marginBottom: 36 }}>
-                  With a strong foundation in technology and a creative mindset, I strive to build solutions that make a real difference. Whether it's developing web applications, optimizing search visibility, or collaborating with teams — I bring energy and dedication to everything I do.
+                <p className="text-base font-normal text-text-secondary leading-relaxed">
+                  With a strong foundation in technology and a creative mindset, I strive to build solutions that
+                  make a real difference. Whether it's developing web applications, optimizing search visibility, or
+                  collaborating with teams — I bring energy and dedication to everything I do.
                 </p>
               </div>
 
-              <div className="cam-reveal" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, transitionDelay: "0.2s" }}>
+              <div className="reveal-on-scroll mt-10 grid grid-cols-2 gap-4" style={{ transitionDelay: "0.2s" }}>
                 {[
                   [Target, "Goal-Oriented", "Focused on delivering measurable results"],
                   [Lightbulb, "Innovative", "Always exploring new approaches"],
@@ -1512,12 +1634,16 @@ export default function App() {
                 ].map(([IconComponent, title, desc], idx) => {
                   const Icon = IconComponent as React.ComponentType<SVGIconProps>;
                   return (
-                    <div key={idx} className="trait-card">
-                      <div className="trait-icon">
-                        <Icon style={{ width: 20, height: 20 }} />
+                    <div
+                      key={idx}
+                      className="skill-card border border-border-light rounded-xl p-5 bg-bg-secondary/50 relative overflow-hidden"
+                    >
+                      <div className="skill-card-glow" />
+                      <div className="skill-icon w-10 h-10 bg-accent-light rounded-lg flex items-center justify-center mb-3 transition-colors">
+                        <Icon className="w-5 h-5 text-accent transition-colors" />
                       </div>
-                      <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>{title}</div>
-                      <div style={{ fontSize: 12, color: "var(--text-dim)", lineHeight: 1.5 }}>{desc}</div>
+                      <div className="text-sm font-semibold text-text-primary mb-1">{title}</div>
+                      <div className="text-xs text-text-tertiary leading-relaxed">{desc}</div>
                     </div>
                   );
                 })}
@@ -1528,146 +1654,182 @@ export default function App() {
       </section>
 
       {/* ========== SKILLS ========== */}
-      <section id="skills" className="section" style={{ background: "var(--bg-elevated)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
-        <div className="hero-bg-orb parallax-slow" style={{ top: -120, right: -80, width: 480, height: 480, background: "#6c5ce7", opacity: 0.08 }} />
-        <div className="container" style={{ position: "relative" }}>
-          <div className="cam-reveal" style={{ textAlign: "center", marginBottom: 56 }}>
-            <span className="section-label">Skills & Expertise</span>
-            <h2 style={{ fontSize: "clamp(1.9rem, 4vw, 2.8rem)", fontWeight: 700, lineHeight: 1.15, marginBottom: 16, letterSpacing: "-0.02em" }}>
-              What I bring to the <span style={{ color: "var(--accent)" }}>table</span>
+      <section id="skills" className="py-20 lg:py-28 bg-bg-secondary border-y border-border-light relative overflow-hidden">
+        <div className="rail-grid-overlay" aria-hidden="true" />
+        <div
+          className="absolute -top-20 -right-20 w-[420px] h-[420px] rounded-full opacity-[0.07] pointer-events-none float-animation"
+          style={{ background: "#6c5ce7", filter: "blur(110px)" }}
+        />
+        <div
+          className="absolute -bottom-32 -left-24 w-[380px] h-[380px] rounded-full opacity-[0.05] pointer-events-none float-animation"
+          style={{ background: "#6c5ce7", filter: "blur(110px)", animationDelay: "1.2s" }}
+        />
+
+        <div className="max-w-6xl mx-auto px-6 relative">
+          {/* header */}
+          <div className="text-center mb-12">
+            <span className="reveal-on-scroll text-[10px] font-bold tracking-widest uppercase text-accent mb-3 block">
+              Skills &amp; Expertise
+            </span>
+            <h2
+              className="reveal-on-scroll font-geist font-semibold text-3xl sm:text-4xl tracking-tight leading-[1.15] mb-4"
+              style={{ transitionDelay: "0.1s" }}
+            >
+              What I bring to the <span className="text-accent">table</span>
             </h2>
-            <p style={{ fontSize: 16, color: "var(--text-muted)", maxWidth: 560, margin: "0 auto 28px", lineHeight: 1.7 }}>
-              A blend of engineering, design and marketing disciplines — every skill backed by hands-on, real-world project experience.
+            <p
+              className="reveal-on-scroll text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl mx-auto"
+              style={{ transitionDelay: "0.15s" }}
+            >
+              A blend of engineering, design and marketing disciplines — every skill backed by hands-on,
+              real-world project experience.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 10 }}>
-              <span style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 999, padding: "7px 16px", fontSize: 12, fontWeight: 600, color: "var(--text-muted)" }}>
-                <b style={{ color: "var(--accent)", fontSize: 14 }}>{TOTAL_SKILLS}</b> Core Skills
-              </span>
-              <span style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 999, padding: "7px 16px", fontSize: 12, fontWeight: 600, color: "var(--text-muted)" }}>
-                <b style={{ color: "var(--accent)", fontSize: 14 }}>{SKILL_GROUPS.length}</b> Disciplines
-              </span>
-              <span style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 999, padding: "7px 16px", fontSize: 12, fontWeight: 600, color: "var(--text-muted)" }}>
-                <b style={{ color: "var(--accent)", fontSize: 14 }}>2+</b> Years Experience
-              </span>
+            <div className="reveal-on-scroll flex flex-wrap justify-center gap-2 mt-6" style={{ transitionDelay: "0.2s" }}>
+              <span className="sk-stat"><b>{TOTAL_SKILLS}</b> Core Skills</span>
+              <span className="sk-stat"><b>{SKILL_GROUPS.length}</b> Disciplines</span>
+              <span className="sk-stat"><b>2+</b> Years Experience</span>
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 28 }} className="lg:grid-cols-12">
-            <div className="cam-reveal-left lg:col-span-4" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {SKILL_GROUPS.map((group) => {
-                const GroupIcon = group.icon;
-                const isActive = activeSkillGroup === group.key;
-                return (
-                  <button
-                    key={group.key}
-                    type="button"
-                    onClick={() => setActiveSkillGroup(group.key)}
-                    className={`skill-tab ${isActive ? "active" : ""}`}
-                  >
-                    <span className="skill-tab-icon">
-                      <GroupIcon style={{ width: 20, height: 20 }} />
-                    </span>
-                    <span style={{ flex: 1, minWidth: 0 }}>
-                      <span style={{ display: "block", fontSize: 14, fontWeight: 600, color: isActive ? "var(--accent)" : "#f1f5f9" }}>{group.title}</span>
-                      <span style={{ display: "block", fontSize: 12, color: "var(--text-dim)", marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{group.tagline}</span>
-                    </span>
-                    <span style={{ fontFamily: "monospace", fontSize: 11, fontWeight: 700, color: "var(--accent)", background: "var(--accent-soft)", padding: "3px 9px", borderRadius: 999 }}>
-                      {String(group.skills.length).padStart(2, "0")}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="cam-reveal-right lg:col-span-8">
-              <div key={activeSkill.key} className="skill-panel">
-                <div style={{ display: "flex", alignItems: "center", gap: 16, paddingBottom: 18, marginBottom: 10, borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-                  <div style={{ width: 48, height: 48, borderRadius: 14, background: "linear-gradient(135deg,#6c5ce7,#8b7cf0)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 10px 24px -8px var(--accent-glow)" }}>
-                    {React.createElement(activeSkill.icon, { style: { width: 22, height: 22 } })}
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <h3 style={{ fontSize: 18, fontWeight: 600, margin: 0 }}>{activeSkill.title}</h3>
-                    <p style={{ fontSize: 13, color: "var(--text-dim)", margin: "2px 0 0" }}>{activeSkill.tagline}</p>
-                  </div>
-                  <span style={{ fontFamily: "monospace", fontSize: 11, fontWeight: 700, color: "var(--accent)", background: "var(--accent-soft)", padding: "5px 12px", borderRadius: 999 }}>
-                    {activeSkill.skills.length} skills
-                  </span>
-                </div>
-
-                {activeSkill.skills.map((s, i) => {
-                  const SkillIcon = s.icon;
+          {/* sidebar + panel */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* discipline selector */}
+            <div className="lg:col-span-4 reveal-on-scroll">
+              <div className="sk2-side" role="tablist" aria-label="Skill disciplines">
+                {SKILL_GROUPS.map((group) => {
+                  const GroupIcon = group.icon;
+                  const isActive = activeSkillGroup === group.key;
                   return (
-                    <div key={s.title} className="skill-row">
-                      <div style={{ width: 40, height: 40, borderRadius: 11, background: "rgba(255,255,255,0.05)", color: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                        <SkillIcon style={{ width: 18, height: 18 }} />
-                      </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-                          <span style={{ fontSize: 14, fontWeight: 600 }}>{s.title}</span>
-                          <span style={{ fontFamily: "monospace", fontSize: 12, fontWeight: 700, color: "var(--accent)" }}>{s.level}%</span>
-                        </div>
-                        <p style={{ fontSize: 12, color: "var(--text-dim)", margin: "3px 0 0", lineHeight: 1.45 }}>{s.desc}</p>
-                        <div className="skill-bar">
-                          <div className="skill-bar-fill" style={{ width: `${s.level}%`, animationDelay: `${0.12 + i * 0.08}s` }} />
-                        </div>
-                      </div>
-                    </div>
+                    <button
+                      key={group.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveSkillGroup(group.key)}
+                      className={`sk2-tab ${isActive ? "active" : ""}`}
+                    >
+                      <span className="sk2-tab-icon"><GroupIcon className="w-5 h-5" /></span>
+                      <span className="sk2-tab-text">
+                        <span className="sk2-tab-title">{group.title}</span>
+                        <span className="sk2-tab-sub">{group.tagline}</span>
+                      </span>
+                      <span className="sk2-tab-count">{String(group.skills.length).padStart(2, "0")}</span>
+                      <ArrowRight className="sk2-tab-arrow" aria-hidden="true" />
+                    </button>
                   );
                 })}
+              </div>
+            </div>
+
+            {/* active discipline panel */}
+            <div className="lg:col-span-8 reveal-on-scroll" style={{ transitionDelay: "0.1s" }}>
+              <div key={activeSkill.key} className="sk2-panel">
+                <div className="sk2-panel-head">
+                  <div className="sk2-panel-icon">
+                    {React.createElement(activeSkill.icon, { className: "w-5 h-5" })}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-geist">{activeSkill.title}</h3>
+                    <p>{activeSkill.tagline}</p>
+                  </div>
+                  <span className="sk2-panel-count">{activeSkill.skills.length} skills</span>
+                </div>
+
+                <div>
+                  {activeSkill.skills.map((s, i) => {
+                    const SkillIcon = s.icon;
+                    return (
+                      <div key={s.title} className="sk2-row">
+                        <div className="sk2-row-icon"><SkillIcon className="w-4 h-4" /></div>
+                        <div className="sk2-row-main">
+                          <div className="sk2-row-top">
+                            <span className="sk2-row-title">{s.title}</span>
+                            <span className="sk2-row-pct">{s.level}%</span>
+                          </div>
+                          <p className="sk2-row-desc">{s.desc}</p>
+                          <div className="sk2-bar">
+                            <div
+                              className="sk2-bar-fill"
+                              style={{ width: `${s.level}%`, animationDelay: `${0.15 + i * 0.07}s` }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ========== PROJECTS ========== */}
-      <section id="projects" className="section" style={{ background: "var(--bg)" }}>
-        <div className="container">
-          <div className="cam-reveal" style={{ marginBottom: 48, display: "flex", flexDirection: "column", gap: 32 }} className="lg:flex-row lg:items-end lg:justify-between">
-            <div style={{ maxWidth: 520 }}>
-              <span className="section-label">Portfolio — live in production</span>
-              <h2 style={{ fontSize: "clamp(1.9rem, 4vw, 2.8rem)", fontWeight: 700, lineHeight: 1.15, letterSpacing: "-0.02em" }}>
-                Featured Work & <span style={{ color: "var(--accent)" }}>Case Studies</span>
+      {/* ========== PROJECTS SECTION ========== */}
+      <section id="projects" aria-label="Client project portfolio" className="py-20 lg:py-28 bg-white border-y border-border-light overflow-hidden relative">
+        <div className="rail-grid-overlay" aria-hidden="true" />
+
+        <div className="max-w-6xl mx-auto px-6 relative">
+          {/* HEADER + TABS */}
+          <div className="mb-12 relative flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+            <div className="relative max-w-xl">
+              <span className="ghost-heading" aria-hidden="true">WORK</span>
+              <span className="relative font-mono text-[10px] font-bold tracking-widest uppercase text-accent mb-3 block">
+                Portfolio — live in production
+              </span>
+              <h2 className="relative font-geist font-semibold text-3xl sm:text-4xl tracking-tight leading-[1.15] text-text-primary">
+                Featured Work &amp; <span className="text-accent">Case Studies</span>
               </h2>
-              <p style={{ fontSize: 15, color: "var(--text-muted)", marginTop: 14, lineHeight: 1.7 }}>
-                A curated selection of client projects, personal builds and tools — each one designed, developed and shipped with a focus on results.
+              <p className="relative text-sm sm:text-base text-text-secondary leading-relaxed mt-4">
+                A curated selection of client projects, personal builds and tools — each one designed,
+                developed and shipped with a focus on results.
               </p>
             </div>
 
-            <div className="pj-tabs" role="tablist">
-              <button type="button" className={`pj-tab ${projectTab === "all" ? "active" : ""}`} onClick={() => setProjectTab("all")}>
+            <div className="pj-tabs relative" role="tablist" aria-label="Project categories">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={projectTab === "all"}
+                className={`pj-tab ${projectTab === "all" ? "active" : ""}`}
+                onClick={() => setProjectTab("all")}
+              >
                 All
               </button>
               {PROJECT_GROUPS.map((g) => (
-                <button key={g.key} type="button" className={`pj-tab ${projectTab === g.key ? "active" : ""}`} onClick={() => setProjectTab(g.key)}>
+                <button
+                  key={g.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={projectTab === g.key}
+                  className={`pj-tab ${projectTab === g.key ? "active" : ""}`}
+                  onClick={() => setProjectTab(g.key)}
+                >
                   {g.tab}
-                  <span style={{ opacity: 0.6, marginLeft: 6, fontFamily: "monospace", fontSize: 11 }}>{g.items.length}</span>
+                  <span className="pj-tab-count">{g.items.length}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 64 }}>
+          {/* GROUPS */}
+          <div className="space-y-14">
             {PROJECT_GROUPS.filter((g) => projectTab === "all" || projectTab === g.key).map((g) => {
               const GIcon = g.icon;
               return (
-                <div key={g.key} className="cam-reveal">
-                  <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 24 }}>
-                    <div style={{ width: 42, height: 42, borderRadius: 12, background: "linear-gradient(135deg,#6c5ce7,#8b7cf0)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 20px -6px var(--accent-glow)", flexShrink: 0 }}>
-                      <GIcon style={{ width: 20, height: 20 }} />
-                    </div>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <h3 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>
-                        {g.title} <span style={{ color: "var(--accent)" }}>{g.accent}</span>
+                <div key={g.key} className="fw-group">
+                  <div className="fw-group-head">
+                    <div className="fw-group-icon"><GIcon className="w-5 h-5" /></div>
+                    <div className="min-w-0">
+                      <h3 className="fw-group-title font-geist">
+                        {g.title} <span className="fw-group-accent">{g.accent}</span>
                       </h3>
-                      <p style={{ fontSize: 13, color: "var(--text-dim)", margin: "2px 0 0" }}>{g.desc}</p>
+                      <p className="fw-group-desc">{g.desc}</p>
                     </div>
-                    <span style={{ fontFamily: "monospace", fontSize: 11, fontWeight: 700, color: "var(--accent)", background: "var(--accent-soft)", padding: "5px 12px", borderRadius: 999, whiteSpace: "nowrap" }}>
-                      {g.items.length} {g.items.length === 1 ? "project" : "projects"}
-                    </span>
+                    <div className="fw-group-line hidden sm:block" />
+                    <span className="fw-group-count">{g.items.length} {g.items.length === 1 ? "project" : "projects"}</span>
                   </div>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 22 }} className="md:grid-cols-2 xl:grid-cols-3">
+                  <div className="fw-grid">
                     {g.items.map((p, i) => (
                       <ProjectCard key={p.name} p={p} label={g.label} index={i} total={g.items.length} />
                     ))}
@@ -1680,47 +1842,54 @@ export default function App() {
       </section>
 
       {/* ========== LINKEDIN CTA ========== */}
-      <section className="section" style={{ background: "var(--bg-elevated)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", textAlign: "center" }}>
-        <div className="hero-bg-orb" style={{ top: "50%", left: "50%", width: 600, height: 600, background: "#6c5ce7", opacity: 0.08, transform: "translate(-50%, -50%)", animation: "spinSlow 24s linear infinite" }} />
-        <div className="container" style={{ position: "relative", zIndex: 2, maxWidth: 720 }}>
-          <div className="cam-reveal">
-            <span className="section-label">Let's Connect</span>
-            <h2 style={{ fontSize: "clamp(1.9rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.15, marginBottom: 20, letterSpacing: "-0.02em" }}>
-              Find me on <span style={{ color: "var(--accent)" }}>LinkedIn</span>
+      <section className="py-24 lg:py-32 bg-bg-secondary border-y border-border-light relative overflow-hidden">
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-[0.08] spin-slow"
+          style={{ background: "#6c5ce7", filter: "blur(120px)", animationDuration: "24s" }}
+        />
+
+        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+          <div className="reveal-on-scroll">
+            <span className="text-[10px] font-bold tracking-widest uppercase text-accent mb-6 block">Let's Connect</span>
+            <h2 className="font-geist font-semibold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.15] mb-8">
+              Find me on <span className="text-accent">LinkedIn</span>
             </h2>
-            <p style={{ fontSize: 16, color: "var(--text-muted)", lineHeight: 1.7, marginBottom: 40, maxWidth: 520, marginLeft: "auto", marginRight: "auto" }}>
-              Stay updated with my professional journey, connect for opportunities, or simply say hello. I'm always open to meaningful conversations and collaborations.
+            <p className="text-base font-normal text-text-secondary leading-relaxed max-w-2xl mx-auto mb-12">
+              Stay updated with my professional journey, connect for opportunities, or simply say hello. I'm always
+              open to meaningful conversations and collaborations.
             </p>
           </div>
 
-          <div className="cam-reveal" style={{ transitionDelay: "0.15s" }}>
+          <div className="reveal-on-scroll" style={{ transitionDelay: "0.2s" }}>
             <a
               href="https://www.linkedin.com/in/muhammad-aashir-a8328a355/"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary"
-              style={{ display: "inline-flex", alignItems: "center", gap: 14, fontSize: 14, padding: "16px 36px", background: "linear-gradient(135deg, #0A66C2, #004182)", boxShadow: "0 12px 32px -8px rgba(10,102,194,0.4)" }}
+              className="btn-shine group inline-flex items-center gap-4 bg-[#0A66C2] hover:bg-[#004182] text-white text-sm font-semibold tracking-wide py-4 px-10 rounded-xl transition-colors shadow-lg"
+              style={{ boxShadow: "0 12px 30px rgba(10,102,194,0.25)" }}
             >
               <LinkedInIcon className="w-5 h-5" />
               Visit My LinkedIn Profile
-              <ExternalLink style={{ width: 16, height: 16 }} />
+              <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
           </div>
 
-          <div className="cam-reveal" style={{ marginTop: 56, maxWidth: 340, marginLeft: "auto", marginRight: "auto", transitionDelay: "0.25s" }}>
-            <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 20, padding: 28, textAlign: "left" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 18 }}>
-                <div style={{ width: 56, height: 56, borderRadius: 14, overflow: "hidden", border: "1px solid var(--border)" }}>
-                  <img src={PROFILE_IMG} alt="Muhammad Aashir" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }} referrerPolicy="no-referrer" />
+          <div className="reveal-on-scroll mt-16 max-w-sm mx-auto" style={{ transitionDelay: "0.3s" }}>
+            <div className="card-shadow-hover bg-white border border-border-light rounded-2xl p-7 text-left card-shadow">
+              <div className="flex items-center gap-4 mb-5">
+                <div className="w-14 h-14 rounded-xl overflow-hidden border border-border-light">
+                  <img src={PROFILE_IMG} alt="Muhammad Aashir" className="w-full h-full object-cover object-top" referrerPolicy="no-referrer" />
                 </div>
                 <div>
-                  <div style={{ fontWeight: 600, fontSize: 15 }}>Muhammad Aashir</div>
-                  <div style={{ fontSize: 12, color: "var(--accent)", marginTop: 2 }}>LinkedIn Member</div>
+                  <div className="font-semibold text-text-primary text-sm">Muhammad Aashir</div>
+                  <div className="text-xs text-accent font-medium mt-0.5">LinkedIn Member</div>
                 </div>
               </div>
-              <div style={{ paddingTop: 16, borderTop: "1px solid var(--border)", display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "var(--text-dim)" }}>
-                <LinkedInIcon className="w-3.5 h-3.5" />
-                <span>linkedin.com/in/muhammad-aashir-a8328a355</span>
+              <div className="pt-4 border-t border-border-light">
+                <div className="flex items-center gap-2 text-xs text-text-tertiary">
+                  <LinkedInIcon className="w-3.5 h-3.5 text-text-tertiary" />
+                  <span>linkedin.com/in/muhammad-aashir-a8328a355</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1728,68 +1897,98 @@ export default function App() {
       </section>
 
       {/* ========== CONTACT ========== */}
-      <section id="contact" className="section" style={{ background: "var(--bg)" }}>
-        <div className="container">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 56 }} className="lg:grid-cols-2">
+      <section id="contact" className="py-24 lg:py-32 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <div>
-              <div className="cam-reveal">
-                <span className="section-label">Get In Touch</span>
-                <h2 style={{ fontSize: "clamp(1.9rem, 4vw, 2.8rem)", fontWeight: 700, lineHeight: 1.15, marginBottom: 24, letterSpacing: "-0.02em" }}>
-                  Let's work<br /><span style={{ color: "var(--accent)" }}>together</span>
-                </h2>
-                <p style={{ fontSize: 16, color: "var(--text-muted)", lineHeight: 1.7, marginBottom: 40 }}>
-                  Have a project in mind or want to collaborate? I'd love to hear from you. Drop me a message and I'll get back to you as soon as possible.
-                </p>
-              </div>
+              <span className="reveal-on-scroll text-[10px] font-bold tracking-widest uppercase text-accent mb-4 block">
+                Get In Touch
+              </span>
+              <h2
+                className="reveal-on-scroll font-geist font-semibold text-3xl sm:text-4xl tracking-tight leading-[1.15] mb-8"
+                style={{ transitionDelay: "0.1s" }}
+              >
+                Let's work
+                <br />
+                <span className="text-accent">together</span>
+              </h2>
+              <p className="reveal-on-scroll text-base font-normal text-text-secondary leading-relaxed mb-10" style={{ transitionDelay: "0.2s" }}>
+                Have a project in mind or want to collaborate? I'd love to hear from you. Drop me a message and I'll
+                get back to you as soon as possible.
+              </p>
 
-              <div className="cam-reveal" style={{ display: "flex", flexDirection: "column", gap: 8, transitionDelay: "0.15s" }}>
-                {[
-                  { href: "https://www.linkedin.com/in/muhammad-aashir-a8328a355/", icon: LinkedInIcon, title: "LinkedIn", sub: "Muhammad Aashir", external: true },
-                  { href: "mailto:aashir.muhammad78787@gmail.com", icon: Mail, title: "Email", sub: "aashir.muhammad78787@gmail.com", external: false },
-                  { href: "https://wa.me/923203530366", icon: null, title: "WhatsApp", sub: "+92 320 3530366", external: true, isWa: true },
-                ].map((item) => (
-                  <a
-                    key={item.title}
-                    href={item.href}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noopener noreferrer" : undefined}
-                    style={{ display: "flex", alignItems: "center", gap: 16, padding: 14, margin: "0 -14px", borderRadius: 16, transition: "background 0.3s", textDecoration: "none", color: "inherit" }}
-                    onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(108,92,231,0.08)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
-                  >
-                    <div style={{ width: 48, height: 48, background: "var(--accent-soft)", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--accent)", transition: "all 0.3s" }}>
-                      {item.isWa ? (
-                        <svg style={{ width: 22, height: 22 }} fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-                        </svg>
-                      ) : item.icon ? (
-                        React.createElement(item.icon, { style: { width: 20, height: 20 } })
-                      ) : null}
-                    </div>
-                    <div>
-                      <div style={{ fontSize: 14, fontWeight: 600 }}>{item.title}</div>
-                      <div style={{ fontSize: 12, color: "var(--text-dim)" }}>{item.sub}</div>
-                    </div>
-                  </a>
-                ))}
-
-                <div style={{ display: "flex", alignItems: "center", gap: 16, padding: 14, margin: "0 -14px", borderRadius: 16 }}>
-                  <div style={{ width: 48, height: 48, background: "var(--accent-soft)", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--accent)" }}>
-                    <MapPin style={{ width: 20, height: 20 }} />
+              <div className="reveal-on-scroll space-y-5" style={{ transitionDelay: "0.3s" }}>
+                {/* LinkedIn */}
+                <a
+                  href="https://www.linkedin.com/in/muhammad-aashir-a8328a355/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 group p-3 -mx-3 rounded-xl hover:bg-bg-secondary transition-colors"
+                >
+                  <div className="w-12 h-12 bg-accent-light rounded-xl flex items-center justify-center group-hover:bg-accent transition-all">
+                    <LinkedInIcon className="w-5 h-5 text-accent group-hover:text-white transition-colors" />
                   </div>
                   <div>
-                    <div style={{ fontSize: 14, fontWeight: 600 }}>Location</div>
-                    <div style={{ fontSize: 12, color: "var(--text-dim)" }}>Islamabad, Pakistan</div>
+                    <div className="text-sm font-semibold text-text-primary group-hover:text-accent transition-colors">LinkedIn</div>
+                    <div className="text-xs text-text-tertiary">Muhammad Aashir</div>
+                  </div>
+                </a>
+
+                {/* Email */}
+                <a
+                  href="mailto:aashir.muhammad78787@gmail.com"
+                  className="flex items-center gap-4 group p-3 -mx-3 rounded-xl hover:bg-bg-secondary transition-colors"
+                >
+                  <div className="w-12 h-12 bg-accent-light rounded-xl flex items-center justify-center group-hover:bg-accent transition-all">
+                    <Mail className="w-5 h-5 text-accent group-hover:text-white transition-colors" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-text-primary group-hover:text-accent transition-colors">Email</div>
+                    <div className="text-xs text-text-tertiary">aashir.muhammad78787@gmail.com</div>
+                  </div>
+                </a>
+
+                {/* WhatsApp */}
+                <a
+                  href="https://wa.me/923203530366"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  className="flex items-center gap-4 group p-3 -mx-3 rounded-xl hover:bg-bg-secondary transition-colors"
+                >
+                  <div className="w-12 h-12 bg-accent-light rounded-xl flex items-center justify-center group-hover:bg-accent transition-all">
+                    <svg
+                      className="w-5 h-5 text-accent group-hover:text-white transition-colors"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-text-primary group-hover:text-accent transition-colors">WhatsApp</div>
+                    <div className="text-xs text-text-tertiary">+92 320 3530366</div>
+                  </div>
+                </a>
+
+                {/* Location */}
+                <div className="flex items-center gap-4 group p-3 -mx-3 rounded-xl hover:bg-bg-secondary transition-colors">
+                  <div className="w-12 h-12 bg-accent-light rounded-xl flex items-center justify-center group-hover:bg-accent transition-all">
+                    <MapPin className="w-5 h-5 text-accent group-hover:text-white transition-colors" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-text-primary group-hover:text-accent transition-colors">Location</div>
+                    <div className="text-xs text-text-tertiary">Islamabad, Pakistan</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="cam-reveal" style={{ transitionDelay: "0.2s" }}>
-              <form onSubmit={handleSubmit} className="contact-card">
-                <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <div className="reveal-on-scroll" style={{ transitionDelay: "0.2s" }}>
+              <form onSubmit={handleSubmit} className="bg-bg-secondary border border-border-light rounded-2xl p-8 sm:p-10 card-shadow">
+                <div className="space-y-5">
                   <div>
-                    <label htmlFor="contact-name" style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--text-dim)", marginBottom: 10, display: "block" }}>
+                    <label htmlFor="contact-name" className="text-[10px] font-bold tracking-widest uppercase text-text-tertiary mb-2.5 block">
                       Your Name
                     </label>
                     <input
@@ -1800,11 +1999,11 @@ export default function App() {
                       placeholder="Your Name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="input-field"
+                      className="input-focus w-full bg-white border border-border-light rounded-xl px-4 py-3.5 text-sm text-text-primary placeholder:text-text-tertiary"
                     />
                   </div>
                   <div>
-                    <label htmlFor="contact-email" style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--text-dim)", marginBottom: 10, display: "block" }}>
+                    <label htmlFor="contact-email" className="text-[10px] font-bold tracking-widest uppercase text-text-tertiary mb-2.5 block">
                       Email Address
                     </label>
                     <input
@@ -1815,11 +2014,11 @@ export default function App() {
                       placeholder="Your Email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="input-field"
+                      className="input-focus w-full bg-white border border-border-light rounded-xl px-4 py-3.5 text-sm text-text-primary placeholder:text-text-tertiary"
                     />
                   </div>
                   <div>
-                    <label htmlFor="contact-message" style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--text-dim)", marginBottom: 10, display: "block" }}>
+                    <label htmlFor="contact-message" className="text-[10px] font-bold tracking-widest uppercase text-text-tertiary mb-2.5 block">
                       Message
                     </label>
                     <textarea
@@ -1830,18 +2029,17 @@ export default function App() {
                       placeholder="Tell me about your project..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="input-field"
-                      style={{ resize: "none" }}
+                      className="input-focus w-full bg-white border border-border-light rounded-xl px-4 py-3.5 text-sm text-text-primary placeholder:text-text-tertiary resize-none"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="btn-primary"
-                    style={{ width: "100%", fontSize: 13, padding: "16px 28px", textTransform: "uppercase", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, opacity: isSubmitting ? 0.6 : 1, cursor: isSubmitting ? "not-allowed" : "pointer" }}
+                    className="btn-shine group w-full bg-accent text-white text-xs font-semibold tracking-wide uppercase py-4 px-8 rounded-xl hover:bg-accent-dark transition-colors shadow-sm flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
+                    style={{ boxShadow: "0 8px 24px rgba(108,92,231,0.2)" }}
                   >
                     {isSubmitting ? "Sending..." : "Send Message"}
-                    <Send style={{ width: 16, height: 16 }} />
+                    <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </button>
                 </div>
               </form>
@@ -1851,39 +2049,43 @@ export default function App() {
       </section>
 
       {/* ========== WHATSAPP FLOAT ========== */}
-      <div className="wa-float">
-        <a href="https://wa.me/923203530366" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="wa-btn">
-          <img src={WHATSAPP_IMG} alt="WhatsApp" style={{ width: 26, height: 26 }} loading="lazy" />
+      <div className="fixed bottom-4 left-4 z-50 wa-float">
+        <a
+          href="https://wa.me/923203530366"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          className="group inline-flex w-12 h-12 items-center justify-center bg-white rounded-2xl shadow-lg hover:border-accent transition-all"
+        >
+          <img src={WHATSAPP_IMG} alt="WhatsApp" className="w-5 h-5" loading="lazy" referrerPolicy="no-referrer" />
         </a>
       </div>
 
       {/* ========== FOOTER ========== */}
-      <footer className="footer">
-        <div className="container">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 40 }} className="md:grid-cols-12">
+      <footer className="bg-bg-secondary border-t border-border-light py-16">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
             <div className="md:col-span-5">
-              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
-                <div style={{ width: 38, height: 38, background: "linear-gradient(135deg,#6c5ce7,#8b7cf0)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 14px rgba(108,92,231,0.35)" }}>
-                  <span style={{ color: "#fff", fontWeight: 700, fontSize: 14 }}>MA</span>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-9 h-9 bg-accent rounded-lg flex items-center justify-center shadow-sm">
+                  <span className="text-white font-geist font-bold text-sm">MA</span>
                 </div>
-                <span style={{ fontWeight: 600, letterSpacing: "-0.02em" }}>Muhammad Aashir</span>
+                <span className="font-geist font-semibold text-text-primary tracking-tight">Muhammad Aashir</span>
               </div>
-              <p style={{ fontSize: 14, color: "var(--text-dim)", lineHeight: 1.7, maxWidth: 320 }}>
+              <p className="text-sm text-text-tertiary leading-relaxed max-w-sm">
                 Building the future, one project at a time. Let's connect and create something remarkable together.
               </p>
             </div>
 
             <div className="md:col-span-3">
-              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--text-dim)", marginBottom: 16 }}>Navigation</div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <div className="text-[10px] font-bold tracking-widest uppercase text-text-tertiary mb-4">Navigation</div>
+              <div className="space-y-3">
                 {NAV_LINKS.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
                     onClick={(e) => scrollToHash(e, link.href)}
-                    style={{ fontSize: 14, color: "var(--text-muted)", fontWeight: 500, transition: "color 0.3s", textDecoration: "none" }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
+                    className="block text-sm text-text-secondary hover:text-accent transition-colors font-medium"
                   >
                     {link.label}
                   </a>
@@ -1892,35 +2094,29 @@ export default function App() {
             </div>
 
             <div className="md:col-span-4">
-              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--text-dim)", marginBottom: 16 }}>Connect</div>
-              <div style={{ display: "flex", gap: 12 }}>
+              <div className="text-[10px] font-bold tracking-widest uppercase text-text-tertiary mb-4">Connect</div>
+              <div className="flex items-center gap-3">
                 <a
                   href="https://www.linkedin.com/in/muhammad-aashir-a8328a355/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ width: 44, height: 44, background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-muted)", transition: "all 0.3s" }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--accent)"; e.currentTarget.style.color = "var(--accent)"; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.color = "var(--text-muted)"; }}
+                  className="w-10 h-10 bg-white border border-border-light rounded-xl flex items-center justify-center hover:border-accent hover:bg-accent-light transition-all shadow-sm"
                 >
-                  <LinkedInIcon className="w-4 h-4" />
+                  <LinkedInIcon className="w-4 h-4 text-text-secondary" />
                 </a>
                 <a
                   href="mailto:aashir.muhammad78787@gmail.com"
-                  style={{ width: 44, height: 44, background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-muted)", transition: "all 0.3s" }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--accent)"; e.currentTarget.style.color = "var(--accent)"; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.color = "var(--text-muted)"; }}
+                  className="w-10 h-10 bg-white border border-border-light rounded-xl flex items-center justify-center hover:border-accent hover:bg-accent-light transition-all shadow-sm"
                 >
-                  <Mail style={{ width: 16, height: 16 }} />
+                  <Mail className="w-4 h-4 text-text-secondary" />
                 </a>
                 <a
                   href="https://wa.me/923203530366"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ width: 44, height: 44, background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.3s" }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#25D366"; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)"; }}
+                  className="w-10 h-10 bg-white border border-border-light rounded-xl flex items-center justify-center hover:border-accent hover:bg-accent-light transition-all shadow-sm"
                 >
-                  <img src={WHATSAPP_IMG} alt="WhatsApp" style={{ width: 16, height: 16 }} loading="lazy" />
+                  <img src={WHATSAPP_IMG} alt="WhatsApp" className="w-4 h-4" loading="lazy" referrerPolicy="no-referrer" />
                 </a>
               </div>
             </div>
@@ -1929,9 +2125,9 @@ export default function App() {
       </footer>
 
       {/* ========== TOAST ========== */}
-      <div className={`toast ${toast.show ? "show" : ""}`}>
-        <div style={{ width: 10, height: 10, background: "var(--accent)", borderRadius: "50%", boxShadow: "0 0 0 0 rgba(108,92,231,0.5)", animation: "pulseDot 2s infinite" }} />
-        <span style={{ fontSize: 14, fontWeight: 500 }}>{toast.message}</span>
+      <div className={`toast fixed bottom-6 right-6 z-50 bg-white border border-accent/20 px-6 py-4 flex items-center gap-3 rounded-xl shadow-xl ${toast.show ? "show" : ""}`}>
+        <div className="w-2.5 h-2.5 bg-accent rounded-full pulse-dot" />
+        <span className="text-sm text-text-primary font-medium">{toast.message}</span>
       </div>
     </div>
   );
