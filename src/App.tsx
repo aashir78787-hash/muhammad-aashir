@@ -158,7 +158,7 @@ const Keyboard: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" /></svg>
 );
 
-/* ---- NEW ICONS FOR THE SKILLS SECTION ---- */
+/* ---- ICONS FOR THE SKILLS SECTION ---- */
 const FileCode: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="m10 12.5-2 2.5 2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></svg>
 );
@@ -201,7 +201,6 @@ const Sparkles: React.FC<SVGIconProps> = (props) => (
 const TrendingUp: React.FC<SVGIconProps> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>
 );
-
 /* ============================================================
    DATA
    ============================================================ */
@@ -212,7 +211,8 @@ const NAV_LINKS = [
   { href: "#contact", label: "Contact" },
 ];
 
-/* SKILLS — grouped into four disciplines (16 skills total) */
+/* SKILLS — grouped into four disciplines (16 skills total)
+   `level` = self-assessed proficiency (%) used for the progress bars */
 const SKILL_GROUPS = [
   {
     key: "dev",
@@ -220,11 +220,11 @@ const SKILL_GROUPS = [
     tagline: "Clean, fast and maintainable code",
     icon: Code2,
     skills: [
-      { icon: FileCode, title: "HTML5 & CSS3", desc: "Semantic markup and modern styling with Flexbox, Grid and animations." },
-      { icon: Braces, title: "JavaScript & TypeScript", desc: "Interactive, type-safe front-end logic and modern ES features." },
-      { icon: Database, title: "PHP & MySQL", desc: "Dynamic, database-driven websites and server-side applications." },
-      { icon: Terminal, title: "Python", desc: "Scripting, automation and data tasks that save hours of manual work." },
-      { icon: Plug, title: "API Integration", desc: "Connecting third-party services and REST APIs into your website." },
+      { icon: FileCode, title: "HTML5 & CSS3", desc: "Semantic markup and modern styling with Flexbox, Grid and animations.", level: 95 },
+      { icon: Braces, title: "JavaScript & TypeScript", desc: "Interactive, type-safe front-end logic and modern ES features.", level: 90 },
+      { icon: Database, title: "PHP & MySQL", desc: "Dynamic, database-driven websites and server-side applications.", level: 85 },
+      { icon: Terminal, title: "Python", desc: "Scripting, automation and data tasks that save hours of manual work.", level: 80 },
+      { icon: Plug, title: "API Integration", desc: "Connecting third-party services and REST APIs into your website.", level: 88 },
     ],
   },
   {
@@ -233,9 +233,9 @@ const SKILL_GROUPS = [
     tagline: "Beautiful on every screen, quick to load",
     icon: Palette,
     skills: [
-      { icon: Smartphone, title: "Responsive Web Design", desc: "Layouts that adapt perfectly from mobile to widescreen." },
-      { icon: LayoutDashboard, title: "UI/UX Design", desc: "Intuitive interfaces focused on usability and conversions." },
-      { icon: Gauge, title: "Website Performance Optimization", desc: "Faster load times, better Core Web Vitals and smoother UX." },
+      { icon: Smartphone, title: "Responsive Web Design", desc: "Layouts that adapt perfectly from mobile to widescreen.", level: 94 },
+      { icon: LayoutDashboard, title: "UI/UX Design", desc: "Intuitive interfaces focused on usability and conversions.", level: 86 },
+      { icon: Gauge, title: "Website Performance Optimization", desc: "Faster load times, better Core Web Vitals and smoother UX.", level: 85 },
     ],
   },
   {
@@ -244,11 +244,11 @@ const SKILL_GROUPS = [
     tagline: "Rank higher, get found, grow organic traffic",
     icon: Search,
     skills: [
-      { icon: Settings, title: "Technical SEO", desc: "Crawlability, indexing, site speed and structured data." },
-      { icon: FileSearch, title: "On-Page SEO", desc: "Titles, meta tags, headings and content that match search intent." },
-      { icon: ClipboardCheck, title: "SEO Auditing", desc: "In-depth site audits that uncover issues and growth opportunities." },
-      { icon: Hash, title: "Keyword Research", desc: "Finding high-value keywords your customers actually search for." },
-      { icon: ShoppingBag, title: "E-commerce SEO", desc: "Product and category optimization that turns searches into sales." },
+      { icon: Settings, title: "Technical SEO", desc: "Crawlability, indexing, site speed and structured data.", level: 92 },
+      { icon: FileSearch, title: "On-Page SEO", desc: "Titles, meta tags, headings and content that match search intent.", level: 90 },
+      { icon: ClipboardCheck, title: "SEO Auditing", desc: "In-depth site audits that uncover issues and growth opportunities.", level: 88 },
+      { icon: Hash, title: "Keyword Research", desc: "Finding high-value keywords your customers actually search for.", level: 90 },
+      { icon: ShoppingBag, title: "E-commerce SEO", desc: "Product and category optimization that turns searches into sales.", level: 87 },
     ],
   },
   {
@@ -257,9 +257,9 @@ const SKILL_GROUPS = [
     tagline: "Strategy, content and smart automation",
     icon: Sparkles,
     skills: [
-      { icon: TrendingUp, title: "SEO & Digital Marketing", desc: "Campaigns and strategy aligned with measurable business goals." },
-      { icon: Pencil, title: "Content Writing", desc: "Clear, engaging, search-friendly copy for web and brands." },
-      { icon: Sparkles, title: "AI Tools & Prompt Engineering", desc: "Using AI to speed up research, content and development work." },
+      { icon: TrendingUp, title: "SEO & Digital Marketing", desc: "Campaigns and strategy aligned with measurable business goals.", level: 85 },
+      { icon: Pencil, title: "Content Writing", desc: "Clear, engaging, search-friendly copy for web and brands.", level: 90 },
+      { icon: Sparkles, title: "AI Tools & Prompt Engineering", desc: "Using AI to speed up research, content and development work.", level: 92 },
     ],
   },
 ];
@@ -437,10 +437,10 @@ const TOOLS_PROJECTS = [
 
 /* Project categories shown in the Projects section (tabs + groups) */
 const PROJECT_GROUPS = [
-  { key: "seo", tab: "SEO", title: "SEO", accent: "Projects", desc: "Rankings, organic traffic and technical optimization.", icon: FileSearch, label: "SEO", items: SEO_PROJECTS },
-  { key: "web", tab: "Web Design", title: "Web Design &", accent: "Development", desc: "Live websites designed and built from scratch.", icon: Code2, label: "Web", items: WEB_DESIGN_PROJECTS },
-  { key: "games", tab: "Web Games", title: "Web", accent: "Games", desc: "Browser games I developed — click a card to play.", icon: Gamepad2, label: "Game", items: WEB_GAMES_PROJECTS },
-  { key: "tools", tab: "Tools", title: "Tools I", accent: "Built", desc: "Handy web tools and utilities I created.", icon: Settings, label: "Tool", items: TOOLS_PROJECTS },
+  { key: "seo", tab: "SEO", title: "SEO", accent: "Projects", desc: "Rankings, organic traffic and technical optimization for real client sites.", icon: FileSearch, label: "SEO", items: SEO_PROJECTS },
+  { key: "web", tab: "Web Design", title: "Web Design &", accent: "Development", desc: "Live websites designed and built from scratch — from concept to deployment.", icon: Code2, label: "Web", items: WEB_DESIGN_PROJECTS },
+  { key: "games", tab: "Web Games", title: "Web", accent: "Games", desc: "Browser games I developed — click a card to play instantly.", icon: Gamepad2, label: "Game", items: WEB_GAMES_PROJECTS },
+  { key: "tools", tab: "Tools", title: "Tools I", accent: "Built", desc: "Handy web tools and utilities I designed, built and shipped.", icon: Settings, label: "Tool", items: TOOLS_PROJECTS },
 ];
 
 const WHATSAPP_IMG = "/images/whatsapp.svg";
@@ -649,6 +649,7 @@ const GlobalStyles: React.FC = () => (
       transform: translateY(0);
     }
 
+    /* ---- about feature cards ---- */
     .skill-card {
       position: relative;
       transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -684,10 +685,6 @@ const GlobalStyles: React.FC = () => (
       opacity: 1;
     }
 
-    .rail-section {
-      background-color: #ffffff;
-    }
-
     .rail-grid-overlay {
       position: absolute;
       inset: 0;
@@ -716,156 +713,9 @@ const GlobalStyles: React.FC = () => (
       }
     }
 
-    .rail-card {
-      position: relative;
-      perspective: 1000px;
-      transition: transform 0.3s ease;
-    }
-
-    .rail-card-index {
-      font-family: monospace;
-      font-size: 11px;
-      color: #94a3b8;
-      margin-bottom: 8px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-    }
-
-    .rail-card-inner {
-      border-radius: 16px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 10px 30px -15px rgba(0,0,0,0.05);
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      height: 100%;
-    }
-
-    .rail-card:hover .rail-card-inner {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px -15px rgba(108, 92, 231, 0.12);
-    }
-
-    .rail-card-glow {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(400px circle at var(--x, 0px) var(--y, 0px), rgba(108, 92, 231, 0.04), transparent 50%);
-      pointer-events: none;
-    }
-
-    .rail-browser {
-      border-bottom: 1px solid #e2e8f0;
-      background: #f1f5f9;
-    }
-
-    .rail-browser-bar {
-      height: 36px;
-      display: flex;
-      align-items: center;
-      padding: 0 12px;
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .rail-browser-bar span {
-      margin-right: 4px;
-    }
-
-    .rail-browser-media {
-      height: 200px;
-      overflow: hidden;
-      position: relative;
-      background: #f8fafc;
-    }
-
-    .rail-browser-media img {
-      width: 100%;
-      height: 100%;
-      transition: transform 0.5s ease;
-    }
-
-    .rail-card:hover .rail-browser-media img {
-      transform: scale(1.03);
-    }
-
-    .rail-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(4px);
-      color: #ffffff;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      z-index: 10;
-    }
-
-    .rail-badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #22c55e;
-      animation: flash 1.5s infinite;
-    }
-
     @keyframes flash {
       0%, 100% { opacity: 0.4; }
       50% { opacity: 1; }
-    }
-
-    .rail-card-body {
-      padding: 24px;
-    }
-
-    /* ---- compact project cards ---- */
-    .pj-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pj-tab {
-      font-size: 12px; font-weight: 600; padding: 8px 16px; border-radius: 999px;
-      border: 1px solid #e2e8f0; background: #fff; color: #475569; cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .pj-tab:hover { border-color: rgba(108,92,231,0.4); color: #6c5ce7; }
-    .pj-tab.active { background: #6c5ce7; border-color: #6c5ce7; color: #fff; box-shadow: 0 6px 16px -6px rgba(108,92,231,0.5); }
-    .pj-tab-count { opacity: 0.65; margin-left: 6px; font-weight: 500; }
-
-    .pj-card {
-      display: flex; gap: 14px; align-items: stretch; padding: 12px;
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      text-decoration: none; color: inherit; height: 100%;
-    }
-    .pj-card:hover {
-      transform: translateY(-3px); border-color: rgba(108,92,231,0.35);
-      box-shadow: 0 14px 30px -14px rgba(108,92,231,0.25);
-    }
-    .pj-thumb {
-      position: relative; flex: 0 0 96px; width: 96px; height: 96px; border-radius: 10px;
-      overflow: hidden; background: #f1f5f9; border: 1px solid #eef2f7;
-    }
-    .pj-thumb img { width: 100%; height: 100%; transition: transform 0.4s ease; }
-    .pj-card:hover .pj-thumb img { transform: scale(1.06); }
-    .pj-body { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-    .pj-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-    .pj-index { font-family: monospace; font-size: 10px; letter-spacing: 0.1em; color: #94a3b8; font-weight: 600; text-transform: uppercase; }
-    .pj-live { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; color: #16a34a; }
-    .pj-live i { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; animation: flash 1.5s infinite; }
-    .pj-desc {
-      font-size: 12.5px; line-height: 1.5; color: #64748b; margin: 2px 0 8px;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .pj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-    .pj-tag {
-      font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
-      color: #6c5ce7; background: rgba(108,92,231,0.08); padding: 3px 8px; border-radius: 999px;
-    }
-    @media (max-width: 420px) {
-      .pj-thumb { flex-basis: 76px; width: 76px; height: 76px; }
     }
 
     .input-focus {
@@ -906,111 +756,393 @@ const GlobalStyles: React.FC = () => (
       opacity: 1;
     }
 
-    /* ---- compact stylish skills ---- */
-    .sk-panel {
-      position: relative;
-      height: 100%;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(8px);
-      border: 1px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 18px;
-      overflow: hidden;
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
-    }
-    .sk-panel::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      height: 3px; width: 100%;
-      background: linear-gradient(90deg, #6c5ce7, #a29bfe, transparent);
-      opacity: 0.55;
-      transition: opacity 0.4s ease;
-    }
-    .sk-panel::after {
-      content: '';
-      position: absolute;
-      top: -60px; right: -60px;
-      width: 160px; height: 160px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(108, 92, 231, 0.12), transparent 70%);
-      pointer-events: none;
-    }
-    .sk-panel:hover {
-      transform: translateY(-4px);
-      border-color: rgba(108, 92, 231, 0.35);
-      box-shadow: 0 18px 36px -18px rgba(108, 92, 231, 0.3);
-    }
-    .sk-panel:hover::before { opacity: 1; }
-
-    .sk-panel-head {
-      position: relative;
-      display: flex; align-items: center; gap: 12px;
-      padding-bottom: 12px; margin-bottom: 8px;
-      border-bottom: 1px dashed #e2e8f0;
-    }
-    .sk-panel-icon {
-      width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
-      background: linear-gradient(135deg, #6c5ce7, #8b7cf0);
-      color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 16px -8px rgba(108, 92, 231, 0.6);
+    /* ============================================================
+       SKILLS SECTION — professional redesign
+       ============================================================ */
+    @keyframes sk2In {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .sk-row {
-      position: relative;
-      display: flex; align-items: center; gap: 12px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      transition: background 0.25s ease, transform 0.25s ease;
-      cursor: default;
+    @keyframes sk2BarGrow {
+      from { width: 0; }
     }
-    .sk-row:hover {
-      background: rgba(108, 92, 231, 0.07);
-      transform: translateX(4px);
-    }
-    .sk-row-icon {
-      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(108, 92, 231, 0.09);
-      color: #6c5ce7;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .sk-row:hover .sk-row-icon {
-      background: #6c5ce7;
-      color: #fff;
-      transform: rotate(-8deg) scale(1.08);
-      box-shadow: 0 8px 14px -6px rgba(108, 92, 231, 0.6);
-    }
-    .sk-row-text { min-width: 0; flex: 1; }
-    .sk-row-title {
-      font-size: 13.5px; font-weight: 600; color: #0f172a; line-height: 1.25;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .sk-row-desc {
-      font-size: 11.5px; color: #64748b; line-height: 1.35; margin-top: 1px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .sk-row-num {
-      font-family: monospace; font-size: 10px; font-weight: 700;
-      color: #cbd5e1; transition: color 0.25s ease;
-    }
-    .sk-row:hover .sk-row-num { color: #6c5ce7; }
 
-    .sk-count {
-      font-family: monospace; font-size: 11px; font-weight: 700;
-      color: #6c5ce7; background: rgba(108, 92, 231, 0.09);
-      padding: 3px 9px; border-radius: 999px; margin-left: auto;
-    }
     .sk-stat {
       background: #fff; border: 1px solid #e2e8f0; border-radius: 999px;
       padding: 6px 14px; font-size: 11.5px; font-weight: 600; color: #475569;
       display: inline-flex; align-items: center; gap: 6px;
     }
     .sk-stat b { color: #6c5ce7; font-size: 13px; }
+
+    .sk2-side {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 1024px) {
+      .sk2-side { position: sticky; top: 100px; }
+    }
+
+    .sk2-tab {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sk2-tab:hover {
+      border-color: rgba(108, 92, 231, 0.35);
+      transform: translateX(4px);
+    }
+    .sk2-tab.active {
+      border-color: #6c5ce7;
+      background: linear-gradient(135deg, rgba(108, 92, 231, 0.06), rgba(108, 92, 231, 0.015));
+      box-shadow: 0 12px 26px -14px rgba(108, 92, 231, 0.4);
+    }
+
+    .sk2-tab-icon {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(108, 92, 231, 0.09);
+      color: #6c5ce7;
+      flex-shrink: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sk2-tab.active .sk2-tab-icon {
+      background: #6c5ce7;
+      color: #ffffff;
+      box-shadow: 0 8px 16px -6px rgba(108, 92, 231, 0.55);
+    }
+
+    .sk2-tab-text { flex: 1; min-width: 0; }
+    .sk2-tab-title { display: block; font-size: 14px; font-weight: 600; color: #0f172a; line-height: 1.25; }
+    .sk2-tab.active .sk2-tab-title { color: #6c5ce7; }
+    .sk2-tab-sub {
+      display: block; font-size: 11.5px; color: #94a3b8; margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .sk2-tab-count {
+      font-family: monospace; font-size: 11px; font-weight: 700;
+      color: #6c5ce7; background: rgba(108, 92, 231, 0.09);
+      padding: 3px 9px; border-radius: 999px; flex-shrink: 0;
+    }
+
+    .sk2-tab-arrow {
+      width: 16px; height: 16px;
+      color: #cbd5e1;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+    .sk2-tab.active .sk2-tab-arrow { color: #6c5ce7; transform: translateX(3px); }
+
+    .sk2-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 26px 26px 14px;
+      box-shadow: 0 20px 45px -28px rgba(15, 23, 42, 0.18);
+      height: 100%;
+      animation: sk2In 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .sk2-panel::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      height: 3px; width: 100%;
+      background: linear-gradient(90deg, #6c5ce7, #a29bfe, transparent);
+    }
+
+    .sk2-panel-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #eef2f7;
+    }
+    .sk2-panel-icon {
+      width: 46px; height: 46px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #6c5ce7, #8b7cf0);
+      color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 20px -8px rgba(108, 92, 231, 0.55);
+      flex-shrink: 0;
+    }
+    .sk2-panel-head h3 { font-size: 17px; font-weight: 600; color: #0f172a; line-height: 1.25; }
+    .sk2-panel-head p { font-size: 12px; color: #64748b; margin-top: 2px; }
+    .sk2-panel-count {
+      margin-left: auto;
+      font-family: monospace; font-size: 11px; font-weight: 700;
+      color: #6c5ce7; background: rgba(108, 92, 231, 0.09);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .sk2-row {
+      display: flex;
+      gap: 14px;
+      padding: 11px 8px;
+      border-radius: 12px;
+      transition: background 0.25s ease;
+    }
+    .sk2-row:hover { background: rgba(108, 92, 231, 0.05); }
+    .sk2-row + .sk2-row { border-top: 1px solid #f4f6fb; }
+
+    .sk2-row-icon {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      background: #f1f5f9;
+      color: #6c5ce7;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sk2-row:hover .sk2-row-icon { background: #6c5ce7; color: #ffffff; }
+
+    .sk2-row-main { flex: 1; min-width: 0; }
+    .sk2-row-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sk2-row-title { font-size: 13.5px; font-weight: 600; color: #0f172a; }
+    .sk2-row-pct { font-family: monospace; font-size: 11px; font-weight: 700; color: #6c5ce7; }
+    .sk2-row-desc { font-size: 11.5px; color: #64748b; margin-top: 2px; margin-bottom: 9px; line-height: 1.45; }
+
+    .sk2-bar { height: 5px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+    .sk2-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+      animation: sk2BarGrow 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* ============================================================
+       PROJECTS SECTION — professional redesign
+       ============================================================ */
+    .pj-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 5px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px -12px rgba(15, 23, 42, 0.15);
+    }
+    .pj-tab {
+      font-size: 12px; font-weight: 600;
+      padding: 8px 16px; border-radius: 999px;
+      border: none; background: transparent;
+      color: #475569; cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex; align-items: center;
+    }
+    .pj-tab:hover { color: #6c5ce7; background: rgba(108, 92, 231, 0.07); }
+    .pj-tab.active {
+      background: #6c5ce7; color: #ffffff;
+      box-shadow: 0 6px 14px -6px rgba(108, 92, 231, 0.55);
+    }
+    .pj-tab-count {
+      opacity: 0.65; margin-left: 6px; font-weight: 500;
+      font-family: monospace; font-size: 10px;
+    }
+
+    .fw-group { animation: sk2In 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    .fw-group-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .fw-group-icon {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6c5ce7, #8b7cf0);
+      color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 16px -6px rgba(108, 92, 231, 0.5);
+      flex-shrink: 0;
+    }
+    .fw-group-title { font-size: 19px; font-weight: 600; color: #0f172a; line-height: 1.25; }
+    .fw-group-accent { color: #6c5ce7; }
+    .fw-group-desc { font-size: 12.5px; color: #64748b; margin-top: 2px; }
+    .fw-group-line { flex: 1; height: 1px; background: #e2e8f0; min-width: 24px; }
+    .fw-group-count {
+      font-family: monospace; font-size: 11px; font-weight: 700;
+      color: #6c5ce7; background: rgba(108, 92, 231, 0.09);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .fw-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 20px;
+    }
+    @media (min-width: 768px) { .fw-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1280px) { .fw-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .fw-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+      animation: sk2In 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .fw-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(108, 92, 231, 0.35);
+      box-shadow: 0 26px 50px -22px rgba(108, 92, 231, 0.3);
+    }
+
+    .fw-media {
+      position: relative;
+      height: 190px;
+      overflow: hidden;
+      background: #f8fafc;
+      border-bottom: 1px solid #eef2f7;
+    }
+    .fw-media img {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fw-card:hover .fw-media img { transform: scale(1.05); }
+    .fw-media-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.38), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .fw-card:hover .fw-media-overlay { opacity: 1; }
+
+    .fw-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+    .fw-badge i { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; animation: flash 1.5s infinite; }
+
+    .fw-domain {
+      position: absolute;
+      bottom: 12px; left: 12px;
+      max-width: calc(100% - 24px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      color: #475569;
+      font-size: 10.5px; font-weight: 600;
+      font-family: monospace;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 2;
+    }
+
+    .fw-body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 18px; }
+
+    .fw-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .fw-index {
+      font-family: monospace; font-size: 10px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #94a3b8; font-weight: 600;
+    }
+    .fw-cat-icon {
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      background: rgba(108, 92, 231, 0.09);
+      color: #6c5ce7;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .fw-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 16px; font-weight: 600; color: #0f172a;
+      margin-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+    .fw-title .fw-title-text {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .fw-title svg {
+      width: 15px; height: 15px;
+      color: #94a3b8;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+    .fw-card:hover .fw-title { color: #6c5ce7; }
+    .fw-card:hover .fw-title svg { color: #6c5ce7; transform: translate(2px, -2px); }
+
+    .fw-desc {
+      font-size: 12.5px; line-height: 1.6; color: #64748b;
+      margin-bottom: 14px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .fw-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .fw-tag {
+      font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em;
+      font-weight: 600; color: #6c5ce7;
+      background: rgba(108, 92, 231, 0.07);
+      border: 1px solid rgba(108, 92, 231, 0.16);
+      padding: 3px 9px; border-radius: 999px;
+    }
+
+    .fw-foot {
+      margin-top: auto;
+      padding-top: 13px;
+      border-top: 1px solid #f1f5f9;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .fw-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: #6c5ce7;
+    }
+    .fw-cta svg { width: 13px; height: 13px; transition: transform 0.3s ease; }
+    .fw-card:hover .fw-cta svg { transform: translateX(4px); }
+    .fw-arrow-circle {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 1px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: center;
+      color: #94a3b8;
+      transition: all 0.3s ease;
+    }
+    .fw-arrow-circle svg { width: 13px; height: 13px; }
+    .fw-card:hover .fw-arrow-circle {
+      background: #6c5ce7; border-color: #6c5ce7; color: #ffffff;
+    }
   `}</style>
 );
-
 /* ============================================================
    SMALL UI HELPERS
    ============================================================ */
@@ -1042,15 +1174,17 @@ const LinkedInIcon: React.FC<{ className?: string }> = ({ className }) => (
 );
 
 /* ------------------------------------------------------------
-   Compact project card (used by every project category)
+   Project card — professional case-study card used by every
+   project category in the "Featured Work" section.
    ------------------------------------------------------------ */
 interface ProjectCardProps {
   p: any;
   label: string;
   index: number;
+  total: number;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ p, label, index }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({ p, label, index, total }) => {
   const Icon = p.icon;
   const cover = p.imgFit === "cover";
   return (
@@ -1059,36 +1193,50 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ p, label, index }) => {
       target="_blank"
       rel="noopener noreferrer"
       title={`View ${p.name} — ${p.domain}`}
-      className="pj-card group select-none"
+      className="fw-card group select-none"
+      style={{ animationDelay: `${index * 0.06}s` }}
     >
-      <div className="pj-thumb" style={cover ? {} : { background: "#fff", padding: "10px" }}>
+      {/* media banner */}
+      <div className="fw-media" style={cover ? {} : { background: "#ffffff", padding: "18px" }}>
         <img
           src={p.img}
           alt={`${p.name} — ${p.desc}`}
-          width={192}
-          height={192}
+          width={480}
+          height={260}
           draggable="false"
-          style={{ objectFit: cover ? "cover" : "contain" }}
+          style={{ objectFit: cover ? "cover" : (p.imgFit === "scale-down" ? "scale-down" : "contain") }}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
         />
+        <div className="fw-media-overlay" />
+        <div className="fw-badge"><i aria-hidden="true" />Live</div>
+        <div className="fw-domain">{p.domain}</div>
       </div>
-      <div className="pj-body">
-        <div className="pj-top">
-          <span className="pj-index">{label} {String(index + 1).padStart(2, "0")}</span>
-          <span className="pj-live"><i aria-hidden="true" />Live</span>
+
+      {/* body */}
+      <div className="fw-body">
+        <div className="fw-meta">
+          <span className="fw-index">{label} · {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
+          <span className="fw-cat-icon"><Icon className="w-3.5 h-3.5" aria-hidden="true" /></span>
         </div>
-        <h4 className="font-geist text-base font-semibold flex items-center gap-1.5 text-text-primary">
-          <span className="truncate">{p.name}</span>
-          <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-text-secondary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
-          <Icon className="w-3.5 h-3.5 shrink-0 ml-auto text-accent" aria-hidden="true" />
+
+        <h4 className="fw-title font-geist">
+          <span className="fw-title-text">{p.name}</span>
+          <ArrowUpRight aria-hidden="true" />
         </h4>
-        <p className="pj-desc">{p.desc}</p>
-        <div className="pj-tags">
+
+        <p className="fw-desc">{p.desc}</p>
+
+        <div className="fw-tags">
           {p.tags.map((tag) => (
-            <span key={tag} className="pj-tag">{tag}</span>
+            <span key={tag} className="fw-tag">{tag}</span>
           ))}
+        </div>
+
+        <div className="fw-foot">
+          <span className="fw-cta">View Project <ArrowRight aria-hidden="true" /></span>
+          <span className="fw-arrow-circle"><ArrowUpRight aria-hidden="true" /></span>
         </div>
       </div>
     </a>
@@ -1105,6 +1253,10 @@ export default function App() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [projectTab, setProjectTab] = useState("all");
+  const [activeSkillGroup, setActiveSkillGroup] = useState(SKILL_GROUPS[0].key);
+
+  const activeSkill =
+    SKILL_GROUPS.find((g) => g.key === activeSkillGroup) || SKILL_GROUPS[0];
 
   const progressBarRef = useRef<HTMLDivElement>(null);
   const cursorGlowRef = useRef<HTMLDivElement>(null);
@@ -1344,7 +1496,7 @@ export default function App() {
                   href="https://www.linkedin.com/in/muhammad-aashir-a8328a355/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-shine group border-2 border-border-light text-text-primary text-xs font-semibold tracking-wide uppercase py-4 px-8 rounded-lg hover:border-accent hover-text-accent transition-all inline-flex items-center gap-3"
+                  className="btn-shine group border-2 border-border-light text-text-primary text-xs font-semibold tracking-wide uppercase py-4 px-8 rounded-lg hover:border-accent transition-all inline-flex items-center gap-3"
                 >
                   <LinkedInIcon className="w-4 h-4" />
                   LinkedIn Profile
@@ -1502,89 +1654,135 @@ export default function App() {
       </section>
 
       {/* ========== SKILLS ========== */}
-      <section id="skills" className="py-20 lg:py-24 bg-bg-secondary border-y border-border-light relative overflow-hidden">
+      <section id="skills" className="py-20 lg:py-28 bg-bg-secondary border-y border-border-light relative overflow-hidden">
         <div className="rail-grid-overlay" aria-hidden="true" />
         <div
           className="absolute -top-20 -right-20 w-[420px] h-[420px] rounded-full opacity-[0.07] pointer-events-none float-animation"
           style={{ background: "#6c5ce7", filter: "blur(110px)" }}
         />
+        <div
+          className="absolute -bottom-32 -left-24 w-[380px] h-[380px] rounded-full opacity-[0.05] pointer-events-none float-animation"
+          style={{ background: "#6c5ce7", filter: "blur(110px)", animationDelay: "1.2s" }}
+        />
 
-        <div className="max-w-5xl mx-auto px-6 relative">
-          <div className="text-center mb-10">
+        <div className="max-w-6xl mx-auto px-6 relative">
+          {/* header */}
+          <div className="text-center mb-12">
             <span className="reveal-on-scroll text-[10px] font-bold tracking-widest uppercase text-accent mb-3 block">
-              Skills & Expertise
+              Skills &amp; Expertise
             </span>
             <h2
-              className="reveal-on-scroll font-geist font-semibold text-3xl sm:text-4xl tracking-tight leading-[1.15] mb-5"
+              className="reveal-on-scroll font-geist font-semibold text-3xl sm:text-4xl tracking-tight leading-[1.15] mb-4"
               style={{ transitionDelay: "0.1s" }}
             >
               What I bring to the <span className="text-accent">table</span>
             </h2>
-            <div className="reveal-on-scroll flex flex-wrap justify-center gap-2" style={{ transitionDelay: "0.2s" }}>
+            <p
+              className="reveal-on-scroll text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl mx-auto"
+              style={{ transitionDelay: "0.15s" }}
+            >
+              A blend of engineering, design and marketing disciplines — every skill backed by hands-on,
+              real-world project experience.
+            </p>
+            <div className="reveal-on-scroll flex flex-wrap justify-center gap-2 mt-6" style={{ transitionDelay: "0.2s" }}>
               <span className="sk-stat"><b>{TOTAL_SKILLS}</b> Core Skills</span>
               <span className="sk-stat"><b>{SKILL_GROUPS.length}</b> Disciplines</span>
               <span className="sk-stat"><b>2+</b> Years Experience</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {SKILL_GROUPS.map((group, gi) => {
-              const GroupIcon = group.icon;
-              const startIndex = SKILL_GROUPS.slice(0, gi).reduce((n, g) => n + g.skills.length, 0);
-              return (
-                <div
-                  key={group.key}
-                  className="sk-panel reveal-on-scroll"
-                  style={{ transitionDelay: `${(gi % 2) * 0.1}s` }}
-                >
-                  <div className="sk-panel-head">
-                    <div className="sk-panel-icon"><GroupIcon className="w-[18px] h-[18px]" /></div>
-                    <div className="min-w-0">
-                      <h3 className="font-geist font-semibold text-base tracking-tight text-text-primary leading-tight">
-                        {group.title}
-                      </h3>
-                      <p className="text-[11.5px] text-text-tertiary mt-0.5 truncate">{group.tagline}</p>
-                    </div>
-                    <span className="sk-count">{String(group.skills.length).padStart(2, "0")}</span>
-                  </div>
+          {/* sidebar + panel */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* discipline selector */}
+            <div className="lg:col-span-4 reveal-on-scroll">
+              <div className="sk2-side" role="tablist" aria-label="Skill disciplines">
+                {SKILL_GROUPS.map((group) => {
+                  const GroupIcon = group.icon;
+                  const isActive = activeSkillGroup === group.key;
+                  return (
+                    <button
+                      key={group.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveSkillGroup(group.key)}
+                      className={`sk2-tab ${isActive ? "active" : ""}`}
+                    >
+                      <span className="sk2-tab-icon"><GroupIcon className="w-5 h-5" /></span>
+                      <span className="sk2-tab-text">
+                        <span className="sk2-tab-title">{group.title}</span>
+                        <span className="sk2-tab-sub">{group.tagline}</span>
+                      </span>
+                      <span className="sk2-tab-count">{String(group.skills.length).padStart(2, "0")}</span>
+                      <ArrowRight className="sk2-tab-arrow" aria-hidden="true" />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-                  <div className="relative">
-                    {group.skills.map((s, i) => {
-                      const Icon = s.icon;
-                      return (
-                        <div key={s.title} className="sk-row" title={s.desc}>
-                          <div className="sk-row-icon"><Icon className="w-4 h-4" /></div>
-                          <div className="sk-row-text">
-                            <div className="sk-row-title">{s.title}</div>
-                            <div className="sk-row-desc">{s.desc}</div>
-                          </div>
-                          <span className="sk-row-num" aria-hidden="true">{String(startIndex + i + 1).padStart(2, "0")}</span>
-                        </div>
-                      );
-                    })}
+            {/* active discipline panel */}
+            <div className="lg:col-span-8 reveal-on-scroll" style={{ transitionDelay: "0.1s" }}>
+              <div key={activeSkill.key} className="sk2-panel">
+                <div className="sk2-panel-head">
+                  <div className="sk2-panel-icon">
+                    {React.createElement(activeSkill.icon, { className: "w-5 h-5" })}
                   </div>
+                  <div className="min-w-0">
+                    <h3 className="font-geist">{activeSkill.title}</h3>
+                    <p>{activeSkill.tagline}</p>
+                  </div>
+                  <span className="sk2-panel-count">{activeSkill.skills.length} skills</span>
                 </div>
-              );
-            })}
+
+                <div>
+                  {activeSkill.skills.map((s, i) => {
+                    const SkillIcon = s.icon;
+                    return (
+                      <div key={s.title} className="sk2-row">
+                        <div className="sk2-row-icon"><SkillIcon className="w-4 h-4" /></div>
+                        <div className="sk2-row-main">
+                          <div className="sk2-row-top">
+                            <span className="sk2-row-title">{s.title}</span>
+                            <span className="sk2-row-pct">{s.level}%</span>
+                          </div>
+                          <p className="sk2-row-desc">{s.desc}</p>
+                          <div className="sk2-bar">
+                            <div
+                              className="sk2-bar-fill"
+                              style={{ width: `${s.level}%`, animationDelay: `${0.15 + i * 0.07}s` }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ========== PROJECTS SECTION ========== */}
-      <section id="projects" aria-label="Client project portfolio" className="rail-section py-20 lg:py-24 border-y border-border-light overflow-hidden relative">
+      <section id="projects" aria-label="Client project portfolio" className="py-20 lg:py-28 bg-white border-y border-border-light overflow-hidden relative">
         <div className="rail-grid-overlay" aria-hidden="true" />
 
         <div className="max-w-6xl mx-auto px-6 relative">
           {/* HEADER + TABS */}
-          <div className="mb-10 relative flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-            <div className="relative">
+          <div className="mb-12 relative flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+            <div className="relative max-w-xl">
               <span className="ghost-heading" aria-hidden="true">WORK</span>
               <span className="relative font-mono text-[10px] font-bold tracking-widest uppercase text-accent mb-3 block">
-                Selected builds — live in production
+                Portfolio — live in production
               </span>
               <h2 className="relative font-geist font-semibold text-3xl sm:text-4xl tracking-tight leading-[1.15] text-text-primary">
-                Featured Work & <span className="text-accent">Case Studies</span>
+                Featured Work &amp; <span className="text-accent">Case Studies</span>
               </h2>
+              <p className="relative text-sm sm:text-base text-text-secondary leading-relaxed mt-4">
+                A curated selection of client projects, personal builds and tools — each one designed,
+                developed and shipped with a focus on results.
+              </p>
             </div>
 
             <div className="pj-tabs relative" role="tablist" aria-label="Project categories">
@@ -1614,27 +1812,26 @@ export default function App() {
           </div>
 
           {/* GROUPS */}
-          <div className="space-y-12">
+          <div className="space-y-14">
             {PROJECT_GROUPS.filter((g) => projectTab === "all" || projectTab === g.key).map((g) => {
               const GIcon = g.icon;
               return (
-                <div key={g.key}>
-                  <div className="flex items-center gap-3 mb-5">
-                    <div className="w-8 h-8 bg-accent-light rounded-lg flex items-center justify-center shrink-0">
-                      <GIcon className="w-4 h-4 text-accent" />
-                    </div>
+                <div key={g.key} className="fw-group">
+                  <div className="fw-group-head">
+                    <div className="fw-group-icon"><GIcon className="w-5 h-5" /></div>
                     <div className="min-w-0">
-                      <h3 className="font-geist font-semibold text-xl sm:text-2xl tracking-tight text-text-primary leading-tight">
-                        {g.title} <span className="text-accent">{g.accent}</span>
+                      <h3 className="fw-group-title font-geist">
+                        {g.title} <span className="fw-group-accent">{g.accent}</span>
                       </h3>
-                      <p className="text-xs sm:text-sm text-text-tertiary mt-0.5">{g.desc}</p>
+                      <p className="fw-group-desc">{g.desc}</p>
                     </div>
-                    <div className="flex-1 h-px bg-border-light ml-2 hidden sm:block" />
+                    <div className="fw-group-line hidden sm:block" />
+                    <span className="fw-group-count">{g.items.length} {g.items.length === 1 ? "project" : "projects"}</span>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div className="fw-grid">
                     {g.items.map((p, i) => (
-                      <ProjectCard key={p.name} p={p} label={g.label} index={i} />
+                      <ProjectCard key={p.name} p={p} label={g.label} index={i} total={g.items.length} />
                     ))}
                   </div>
                 </div>
@@ -1838,7 +2035,7 @@ export default function App() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="btn-shine group w-full bg-accent text-white text-xs font-semibold tracking-wide uppercase py-4 px-8 rounded-xl hover-bg-accent-dark transition-colors shadow-sm flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="btn-shine group w-full bg-accent text-white text-xs font-semibold tracking-wide uppercase py-4 px-8 rounded-xl hover:bg-accent-dark transition-colors shadow-sm flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
                     style={{ boxShadow: "0 8px 24px rgba(108,92,231,0.2)" }}
                   >
                     {isSubmitting ? "Sending..." : "Send Message"}
@@ -1858,7 +2055,7 @@ export default function App() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="WhatsApp"
-          className="group inline-flex w-12 h-12 items-center justify-center bg-white rounded-2xl shadow-lg hover-border-accent transition-all"
+          className="group inline-flex w-12 h-12 items-center justify-center bg-white rounded-2xl shadow-lg hover:border-accent transition-all"
         >
           <img src={WHATSAPP_IMG} alt="WhatsApp" className="w-5 h-5" loading="lazy" referrerPolicy="no-referrer" />
         </a>
@@ -1888,7 +2085,7 @@ export default function App() {
                     key={link.href}
                     href={link.href}
                     onClick={(e) => scrollToHash(e, link.href)}
-                    className="block text-sm text-text-secondary hover-text-accent transition-colors font-medium"
+                    className="block text-sm text-text-secondary hover:text-accent transition-colors font-medium"
                   >
                     {link.label}
                   </a>
@@ -1903,13 +2100,13 @@ export default function App() {
                   href="https://www.linkedin.com/in/muhammad-aashir-a8328a355/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-white border border-border-light rounded-xl flex items-center justify-center hover-border-accent hover:bg-accent-light transition-all shadow-sm"
+                  className="w-10 h-10 bg-white border border-border-light rounded-xl flex items-center justify-center hover:border-accent hover:bg-accent-light transition-all shadow-sm"
                 >
                   <LinkedInIcon className="w-4 h-4 text-text-secondary" />
                 </a>
                 <a
                   href="mailto:aashir.muhammad78787@gmail.com"
-                  className="w-10 h-10 bg-white border border-border-light rounded-xl flex items-center justify-center hover-border-accent hover:bg-accent-light transition-all shadow-sm"
+                  className="w-10 h-10 bg-white border border-border-light rounded-xl flex items-center justify-center hover:border-accent hover:bg-accent-light transition-all shadow-sm"
                 >
                   <Mail className="w-4 h-4 text-text-secondary" />
                 </a>
@@ -1917,7 +2114,7 @@ export default function App() {
                   href="https://wa.me/923203530366"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-white border border-border-light rounded-xl flex items-center justify-center hover-border-accent hover:bg-accent-light transition-all shadow-sm"
+                  className="w-10 h-10 bg-white border border-border-light rounded-xl flex items-center justify-center hover:border-accent hover:bg-accent-light transition-all shadow-sm"
                 >
                   <img src={WHATSAPP_IMG} alt="WhatsApp" className="w-4 h-4" loading="lazy" referrerPolicy="no-referrer" />
                 </a>
