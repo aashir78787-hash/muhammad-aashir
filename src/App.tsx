@@ -208,7 +208,41 @@ const NAV_LINKS = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
+  { href: "#certificates", label: "Certifications" },
   { href: "#contact", label: "Contact" },
+];
+
+const CERTIFICATES = [
+  {
+    title: "Building with the Claude API",
+    issuer: "Claude Academy",
+    detail: "Issued November 2, 2026",
+    file: "/certificates/building-with-the-claude-api.pdf",
+    verify: "https://academy.claude.com/verify/3cb59ac45ec70e663878212c09acf2db",
+  },
+  {
+    title: "Claude Code 101",
+    issuer: "Claude Academy",
+    detail: "Issued November 2, 2026",
+    file: "/certificates/claude-code-101.pdf",
+    verify: "https://academy.claude.com/verify/6624f63dd9c3b3c839240cc170b1701c",
+  },
+  {
+    title: "How to Increase Sales on Shopify with Content Marketing",
+    issuer: "Semrush Academy",
+    detail: "Valid through October 29, 2027",
+    credentialId: "3d8adad1c6",
+    file: "/certificates/shopify-content-marketing.pdf",
+    verify: "",
+  },
+  {
+    title: "AI Search Operating System",
+    issuer: "Semrush Academy",
+    detail: "Valid through October 29, 2027",
+    credentialId: "12ea5789a7",
+    file: "/certificates/ai-search-operating-system.pdf",
+    verify: "",
+  },
 ];
 
 /* SKILLS — grouped into four disciplines (16 skills total)
@@ -848,8 +882,8 @@ const GlobalStyles: React.FC = () => (
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 20px;
-      padding: 26px 26px 14px;
-      box-shadow: 0 20px 45px -28px rgba(15, 23, 42, 0.18);
+      padding: 22px;
+      box-shadow: 0 24px 50px -32px rgba(15, 23, 42, 0.22);
       height: 100%;
       animation: sk2In 0.45s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
@@ -889,40 +923,198 @@ const GlobalStyles: React.FC = () => (
       padding: 4px 10px; border-radius: 999px; white-space: nowrap;
     }
 
-    .sk2-row {
-      display: flex;
-      gap: 14px;
-      padding: 11px 8px;
-      border-radius: 12px;
-      transition: background 0.25s ease;
+    .sk2-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
-    .sk2-row:hover { background: rgba(108, 92, 231, 0.05); }
-    .sk2-row + .sk2-row { border-top: 1px solid #f4f6fb; }
+    @media (min-width: 640px) {
+      .sk2-grid { grid-template-columns: 1fr 1fr; }
+    }
 
-    .sk2-row-icon {
-      width: 38px; height: 38px;
-      border-radius: 11px;
-      background: #f1f5f9;
+    .sk2-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 168px;
+      padding: 16px 16px 14px;
+      border-radius: 16px;
+      border: 1px solid #e8edf5;
+      background:
+        linear-gradient(180deg, rgba(108, 92, 231, 0.045), transparent 42%),
+        #ffffff;
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
+      animation: sk2In 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .sk2-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 16px; bottom: 16px;
+      width: 2px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      transition: background 0.35s ease;
+    }
+    .sk2-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(108, 92, 231, 0.35);
+      box-shadow: 0 16px 32px -22px rgba(108, 92, 231, 0.55);
+    }
+    .sk2-card:hover::before { background: #6c5ce7; }
+
+    .sk2-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sk2-card-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: #f4f1ff;
       color: #6c5ce7;
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: background 0.3s ease, color 0.3s ease;
     }
-    .sk2-row:hover .sk2-row-icon { background: #6c5ce7; color: #ffffff; }
+    .sk2-card:hover .sk2-card-icon { background: #6c5ce7; color: #ffffff; }
 
-    .sk2-row-main { flex: 1; min-width: 0; }
-    .sk2-row-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .sk2-row-title { font-size: 13.5px; font-weight: 600; color: #0f172a; }
-    .sk2-row-pct { font-family: monospace; font-size: 11px; font-weight: 700; color: #6c5ce7; }
-    .sk2-row-desc { font-size: 11.5px; color: #64748b; margin-top: 2px; margin-bottom: 9px; line-height: 1.45; }
+    .sk2-tier {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5b4bc4;
+      background: rgba(108, 92, 231, 0.08);
+      border: 1px solid rgba(108, 92, 231, 0.12);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .sk2-card-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+    .sk2-card-desc {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.5;
+      margin-top: 6px;
+      flex: 1;
+    }
+    .sk2-card-foot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .sk2-row-pct {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #6c5ce7;
+      min-width: 1.6em;
+      text-align: right;
+    }
 
-    .sk2-bar { height: 5px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+    .sk2-bar { height: 4px; flex: 1; background: #eef2f7; border-radius: 999px; overflow: hidden; }
     .sk2-bar-fill {
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, #6c5ce7, #a29bfe);
       animation: sk2BarGrow 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .cert-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .cert-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;
+      padding: 22px 22px 18px;
+      border-radius: 18px;
+      border: 1px solid #e8edf5;
+      background:
+        linear-gradient(180deg, rgba(108, 92, 231, 0.05), transparent 38%),
+        #ffffff;
+      box-shadow: 0 16px 36px -28px rgba(15, 23, 42, 0.35);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .cert-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(108, 92, 231, 0.35);
+      box-shadow: 0 18px 36px -24px rgba(108, 92, 231, 0.45);
+    }
+    .cert-issuer {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5b4bc4;
+    }
+    .cert-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #6c5ce7;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cert-title {
+      margin-top: 14px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+    .cert-detail {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #64748b;
+    }
+    .cert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 18px;
+    }
+    .cert-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #5b4bc4;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(108, 92, 231, 0.08);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .cert-link:hover { background: #6c5ce7; color: #fff; }
+    .cert-link.ghost {
+      background: transparent;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+    }
+    .cert-link.ghost:hover { border-color: #6c5ce7; color: #5b4bc4; background: #fff; }
 
     /* ============================================================
        PROJECTS SECTION — professional redesign
@@ -1389,7 +1581,7 @@ export default function App() {
       >
         <div className="max-w-screen-2xl mx-auto px-6">
           <div className="grid grid-cols-12 items-center h-16 sm:h-[4.5rem]">
-            <div className="col-span-4 flex items-center gap-3">
+            <div className="col-span-3 flex items-center gap-3">
               <div className="w-9 h-9 bg-accent rounded-lg flex items-center justify-center shadow-sm overflow-hidden">
                 <img
                   src="images\updated img logo.webp"
@@ -1401,7 +1593,7 @@ export default function App() {
                 Muhammad Aashir
               </span>
             </div>
-            <div className="col-span-4 hidden md:flex items-center justify-center gap-8">
+            <div className="col-span-6 hidden lg:flex items-center justify-center gap-6">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
@@ -1416,7 +1608,7 @@ export default function App() {
                 </a>
               ))}
             </div>
-            <div className="col-span-8 md:col-span-4 flex items-center justify-end gap-3">
+            <div className="col-span-9 lg:col-span-3 flex items-center justify-end gap-3">
               <a
                 href="https://wa.me/923203530366"
                 target="_blank"
@@ -1735,26 +1927,28 @@ export default function App() {
                   <span className="sk2-panel-count">{activeSkill.skills.length} skills</span>
                 </div>
 
-                <div>
+                <div className="sk2-grid">
                   {activeSkill.skills.map((s, i) => {
                     const SkillIcon = s.icon;
+                    const tier = s.level >= 90 ? "Advanced" : s.level >= 85 ? "Proficient" : "Strong";
                     return (
-                      <div key={s.title} className="sk2-row">
-                        <div className="sk2-row-icon"><SkillIcon className="w-4 h-4" /></div>
-                        <div className="sk2-row-main">
-                          <div className="sk2-row-top">
-                            <span className="sk2-row-title">{s.title}</span>
-                            <span className="sk2-row-pct">{s.level}%</span>
-                          </div>
-                          <p className="sk2-row-desc">{s.desc}</p>
-                          <div className="sk2-bar">
+                      <article key={s.title} className="sk2-card" style={{ animationDelay: `${0.05 + i * 0.05}s` }}>
+                        <div className="sk2-card-top">
+                          <div className="sk2-card-icon"><SkillIcon className="w-4 h-4" /></div>
+                          <span className="sk2-tier">{tier}</span>
+                        </div>
+                        <h4 className="sk2-card-title">{s.title}</h4>
+                        <p className="sk2-card-desc">{s.desc}</p>
+                        <div className="sk2-card-foot">
+                          <div className="sk2-bar" aria-hidden="true">
                             <div
                               className="sk2-bar-fill"
-                              style={{ width: `${s.level}%`, animationDelay: `${0.15 + i * 0.07}s` }}
+                              style={{ width: `${s.level}%`, animationDelay: `${0.12 + i * 0.06}s` }}
                             />
                           </div>
+                          <span className="sk2-row-pct">{s.level}</span>
                         </div>
-                      </div>
+                      </article>
                     );
                   })}
                 </div>
@@ -1837,6 +2031,57 @@ export default function App() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* ========== CERTIFICATES ========== */}
+      <section id="certificates" className="py-20 lg:py-28 bg-white border-y border-border-light relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-6 relative">
+          <div className="max-w-2xl mb-12">
+            <span className="reveal-on-scroll text-[10px] font-bold tracking-widest uppercase text-accent mb-3 block">
+              Credentials
+            </span>
+            <h2
+              className="reveal-on-scroll font-geist font-semibold text-3xl sm:text-4xl tracking-tight leading-[1.15] mb-4"
+              style={{ transitionDelay: "0.1s" }}
+            >
+              Licenses &amp; <span className="text-accent">Certifications</span>
+            </h2>
+            <p
+              className="reveal-on-scroll text-sm sm:text-base text-text-secondary leading-relaxed"
+              style={{ transitionDelay: "0.15s" }}
+            >
+              Formal training in the Claude API, Claude Code, Shopify content marketing, and AI search.
+            </p>
+          </div>
+
+          <div className="cert-grid">
+            {CERTIFICATES.map((cert) => (
+              <article key={cert.title} className="cert-card reveal-on-scroll">
+                <div className="cert-issuer">
+                  <span className="cert-mark" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></svg>
+                  </span>
+                  {cert.issuer}
+                </div>
+                <h3 className="cert-title font-geist">{cert.title}</h3>
+                <p className="cert-detail">{cert.detail}</p>
+                {cert.credentialId ? <p className="cert-detail">Credential ID: {cert.credentialId}</p> : null}
+                <div className="cert-actions">
+                  <a className="cert-link" href={cert.file} target="_blank" rel="noopener noreferrer">
+                    View certificate
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                  {cert.verify ? (
+                    <a className="cert-link ghost" href={cert.verify} target="_blank" rel="noopener noreferrer">
+                      Verify
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : null}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
